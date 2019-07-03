@@ -19,7 +19,7 @@
 |Withdraw/Deposit/Transfer Info |[GET /transfers](#get-transfers-get-transfer-info)	|GET|Get transfer info|N|
 |Trade	|[POST /transaction](#post-transaction-place-an-order	)|POST|	Place an order	|Y|
 |Trade	|[POST /transaction](#post-transaction-Cancel-an-order)|POST|	Cancel an order	|Y|
-|Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a whitdraw application	Y|
+|Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a whitdraw application	|Y|
 |Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a transfer application|Y|
 
 
@@ -43,7 +43,7 @@ symbol list
 ```JavaScript
 [
     {
-      "symbol": "68719476706",     // market symbol, unique，在其它接口中，如果需要使用symbol标明market，请使用这个symbol
+      "symbol": "68719476706",     // market symbol, unique
       "name": "ETH/BTC",     // market symbol name, non-unique
       "base": "2",             // base coin currency
       "quote": "32",           // quote coin currency
@@ -53,17 +53,17 @@ symbol list
       "maker": "0.0008",     // maker fee
       "taker": "0.0008",     // taker fee
       "precision": {         // number of decimal digits "after the dot"
-        "amount": 8,        // 交易时，amount的精度，代表小数点后的最大位数
-        "price": 10           // 交易时，price的精度，代表小数点后的最大位数
+        "amount": 8,        
+        "price": 10          
       },
       "limits": {
         "amount": {
-          "min": "0.00000001", // 交易时，amount的最小值
-          "max": "-1"            // 当值为-1时，代表没有上限
+          "min": "0.00000001", 
+          "max": "-1"        // -1 mean inf, no limit
         },
         "price": {
-          "min": "0.0000000001",   // 交易时，price的最小值
-          "max": "-1"            // 当值为-1时，代表没有上限
+          "min": "0.0000000001", 
+          "max": "-1"            // -1 mean inf, no limit
         }
       }
     }
@@ -94,24 +94,24 @@ Example:
 ```JavaScript
 [
       {
-        "code": "32",         // currency id, unique，在其它接口中，如果需要使用currency信息，请使用这个id
+        "code": "32",         // currency id, unique
         "name": "BTC",      // currency name, non-unique
         "type": "crypto",
         "fullname": "Bitcoin",
         "active": true,
-        "basePrecision": 18,      // 在ByteTrade链上，1个BTC将表示为1000000000000000000的整数
-        "transferPrecision": 10,  // 在ByteTrade链上，进行转账时，转账数量转为连上的整数后，最后8位(basePrecision-transferPrecision)为0,即至少转100000000的整数倍
-        "externalPrecision": 8,   // 在BTC的链上，最小单位为0.00000001
+        "basePrecision": 18,      // in ByteTrade chain, 1 BTC is expressed as 1000000000000000000 integer
+        "transferPrecision": 10,  // when transfer in in ByteTrade chain,  the minimum is 0.0000000001
+        "externalPrecision": 8,   // in BTC chain, the minimum is 0.00000001
         "chainType":"bitcoin",   
         "chainContractAddress": "",
         "limits": {
             "deposit": {
-              "min": "0.001",    // pixiu 系统支持的最小充值数量，需要再确认下接口
-              "max": "-1"        // 当值为-1时，代表没有上限
+              "min": "0.001",    
+              "max": "-1"        // -1 mean inf, no limit
              },
             "withdraw": {
-              "min": "0.01",     // pixiu 系统支持的最小充值数量，需要再确认下接口
-              "max": "-1"        // 当值为-1时，代表没有上限
+              "min": "0.01",     
+              "max": "-1"        // -1 mean inf, no limit
             }
         }
       }
@@ -127,7 +127,7 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
 
 Response:
 
@@ -168,9 +168,9 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| limit      | false  | int | asks或bids个数    |        |[1,100]|
-| type       | false  | string |深度的价格聚合度，step0时无聚合，step1\2\3\4\5分别代表聚合度为报价精度*10\100\1000\10000\100000|   step0    | step0，step1，step2，step3，step4，step5 |
+| symbol     | true  | string | symbol    |       | 68719476706, 4294967297, ... |
+| limit      | false  | int | asks and bids size    |        |[1,100]|
+| type       | false  | string |Depth data type,step0 mean No market depth aggregation, step1\2\3\4\5 mean aggregation precision is symbol-price-precision*10\100\1000\10000\100000|   step0    | step0,step1,step2,step3,step4,step5 |
 
 Response:
 ```
@@ -225,11 +225,10 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| timeframe  | true  | string | K线data type    |        | 1m, 5m,15m,30m,1h,4h,1d,5d,1w,1M |
-| since      | false  | int | K线开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个kline|      ||
-| limit      | false  | int | K线数据个数    |  100      |[1,500]|
-
+| symbol     | true  | string | symbol    |       | 68719476706, 4294967297, ... |
+| timeframe  | true  | string | kline data type    |        | 1m, 5m,15m,30m,1h,4h,1d,5d,1w,1M |
+| since      | false  | int | timestamp in ms to get klines, If since is not sent, the most recent klines will be returned.|      ||
+| limit      | false  | int | kline data size    |  100      |[1,500]|
 
 Response:
 ```
@@ -269,9 +268,9 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| since      | false  | int | 获取trade开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个trade|        ||
-| limit      | false  | int | trades数据个数    |  100      |[1,500]|
+| symbol     | true  | string | symbol    |       | 68719476706, 4294967297, ... |
+| since      | false  | int | timestamp in ms to get trades, If since is not sent, the most recent trades will be returned.|        ||
+| limit      | false  | int | trades data size    |  100      |[1,500]|
 
 Response:
 ```
@@ -304,7 +303,7 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, ... |
+| userid     | true  | string | userid    |       | Aquila, ... |
 
 
 Response:
@@ -329,18 +328,15 @@ Example:
 ```
 
 
-
-
-
 #### GET /orders/open Get open orders for an account
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| since      | false  | int | 获取openorder的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个openorder|        ||
-| limit      | false  | int | openorder数据个数    |  100      |[1,100]|
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
+| since      | false  | int | timestamp in ms to get open order, If since is not sent, the most recent open order will be returned.|        ||
+| limit      | false  | int | openorder data size    |  100      |[1,100]|
 
 
 Response:
@@ -387,10 +383,10 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| since      | false  | int | 获取closedorder的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个closedorder|       ||
-| limit      | false  | int | closedorder数据个数    |  100      |[1,100]|
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
+| since      | false  | int | timestamp in ms to get closed order, If since is not sent, the most recent closed order will be returned.|       ||
+| limit      | false  | int | closedorder data size    |  100      |[1,100]|
 
 
 Response:
@@ -438,7 +434,7 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| orderid     | true  | string | 订单id    |       | a7922889b77005bae42b48cd15db3849a1e89d4b, , ... |
+| orderid     | true  | string | orderid    |       | a7922889b77005bae42b48cd15db3849a1e89d4b, , ... |
 
 
 
@@ -458,7 +454,7 @@ Example:
     "datetime":          "2017-08-17 12:42:48.000", // ISO8601 datetime of "timestamp" with milliseconds
     "timestamp":          1502962946216, // order placing/opening Unix timestamp in milliseconds
     "lastTradeTimestamp": 1502962956216, // Unix timestamp of the most recent trade on this order
-    "status":     "closed",             // "open", "closed",  如果一个订单没有成交，而就被取消掉，通过此接口不会查询到 
+    "status":     "closed",             // "open", "closed",  如果一个订单没有成交,而就被取消掉,通过此接口不会查询到 
     "symbol":     "68719476706",          // symbol Id
     "name":       "ETH/BTC",            // symbol name
     "type":       "limit",              // "market", "limit"
@@ -486,11 +482,11 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| orderid    | false  | string | 订单id    |       | a7922889b77005bae42b48cd15db3849a1e89d4b, , ... |
-| since      | false  | int | 获取用户trade的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个trade|        ||
-| limit      | false  | int | 用户trade个数    |  100      |[1,100]|
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
+| orderid    | false  | string | orderid    |       | a7922889b77005bae42b48cd15db3849a1e89d4b, , ... |
+| since      | false  | int | timestamp in ms to get trades info, If since is not sent, the most recent trades info will be returned.|        ||
+| limit      | false  | int | trade data size    |  100      |[1,100]|
 
 
 
@@ -535,8 +531,8 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的code    |       | 2, 3, ... |
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| code     | false  | string | currency code    |       | 2, 3, ... |
 
 
 Response:
@@ -552,7 +548,7 @@ Example:
     {
         "code": "2",                                                 // currency code
         "name": "ETH",
-        "chainType":"ethereum",                                    // 充值链data type，当前支持ethereum/naka/cmt/bitcoin
+        "chainType":"ethereum",                                    // ethereum/naka/cmt/bitcoin
         "address": "0x10c03cde1395e8e1e7626b890384c9897f7f597b",   // address in terms of requested currency
         "tag": ""                                                  // tag / memo / paymentId for particular currencies (XRP, XMR, ...)
     }
@@ -567,10 +563,11 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的code    |       | 2, 3, ... |
-| since      | false  | int | 获取用户withdraw的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个withdraw|        ||
-| limit      | false  | int | withdraw数据个数    |  100      |[1,100]|
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| code     | false  | string | currency code    |       | 2, 3, ... |
+| since      | false  | int | timestamp in ms to get withdrawal info, If since is not sent, the most recent withdrawal info will be returned.|        ||
+| limit      | false  | int | withdraw data size    |  100      |[1,100]|
+
 
 Response:
 ```
@@ -584,7 +581,7 @@ Example:
 [
     {
       "id": "e523e01b778e377c9bbc3a883305409c3774efb1",                             
-      "txid": "0xc42f1611d795cb5a9bda63af4a9fd28c7958a18d908bf1750ccfea9ace88d48f",                                                                   // 对应外部链上的转账信息，当前从listWithdraws没有找到这个，但是从区块浏览器中可以看到，需要确认下如何获取
+      "txid": "0xc42f1611d795cb5a9bda63af4a9fd28c7958a18d908bf1750ccfea9ace88d48f",                                                                   // 对应外部链上的转账信息,当前从listWithdraws没有找到这个,但是从区块浏览器中可以看到,需要确认下如何获取
       "timestamp": 1553134089103,                                                  
       "datetime": "2019-03-21T02:08:09.103Z",                                      
       "address": "0x32d74896f05204d1b6ae7b0a3cebd7fc0cd8f9c7",                   
@@ -612,10 +609,11 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的id    |       | 2, 3, ... |
-| since      | false  | int | 获取用户deposit的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个deposit|  0      ||
-| limit      | false  | int | deposit数据个数    |  100      |[1,100]|
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| code     | false  | string | currency code    |       | 2, 3, ... |
+| since      | false  | int | timestamp in ms to get deposit info, If since is not sent, the most recent deposit info will be returned.|  0      ||
+| limit      | false  | int | deposit data size    |  100      |[1,100]|
+
 
 Response:
 ```
@@ -629,7 +627,7 @@ Example:
 [
     {
       "id": "7b52aeb2d8f624d16ef0473defdd8d39db057c02",                             
-      "txid": "0xdfa9724b0f269a2b2eecd952c6b369320febce047938772fff6f129322bf632c",                                                             // 对应外部链上的转账信息，当前从listWithdraws没有找到这个，但是从区块浏览器中可以看到，需要确认下如何获取
+      "txid": "0xdfa9724b0f269a2b2eecd952c6b369320febce047938772fff6f129322bf632c",                                                             // 对应外部链上的转账信息,当前从listWithdraws没有找到这个,但是从区块浏览器中可以看到,需要确认下如何获取
       "timestamp": 1553134089103,                                                  
       "datetime": "2019-03-21T02:08:09.103Z",                       
       "address": "0x10c03cde1395e8e1e7626b890384c9897f7f597b",              
@@ -658,10 +656,11 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的id    |       | 2, 3, ... |
-| since      | false  | int | 获取用户transfer的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个transfer    |  0      ||
-| limit      | false  | int | transfer数据个数    |  100      |[1,100]|
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| code     | false  | string | currency code    |       | 2, 3, ... |
+| since      | false  | int | timestamp in ms to get transfer info, If since is not sent, the most recent transfer info will be returned.  |        ||
+| limit      | false  | int | transfer data size    |  100      |[1,100]|
+
 
 Response:
 ```
@@ -710,21 +709,21 @@ Request:
         order_type : 1,                                         // 1:limitOrder,2:marketOrder
         market_name : 68719476706,                            // 市场
         amount : 98765432100000000,                           // 数量(注意：该数值计算参考下面的转换说明)
-        price : 123456780000000000,                           // 价格，市场价传"0"即可(注意：该数值计算参考下面的转换说明)
+        price : 123456780000000000,                           // 价格,市场价传"0"即可(注意：该数值计算参考下面的转换说明)
         now : Math.ceil(Date.now() / 1000),
         expiration: Math.ceil(Date.now() / 1000) + 10,          // 过期时间
         use_btt_as_fee: true,                                   // 是否使用btt作为手续费
-        freeze_btt_fee: 270000                                  // 当use_btt_as_fee为true时，冻结的手续费数额
+        freeze_btt_fee: 270000                                  // 当use_btt_as_fee为true时,冻结的手续费数额
         };
     // 转换说明：
-    // 上链数据只有整数，因此需要将满足小数点后位数精度要求的amount和price，分别按照currencies接口中basePrecision的要求转为整数，精度要求和转换方式如下：
-    // (1) 精度要求：期望买入的amount以及买入时的price，小数点后位数，不能超过symbols接口返回的precision的amount和price中的精度;
-    // (2) 在精度满足要求后，将amount和price变为整形数据：需要用amount和price分别乘以各自币种的10的basePrecision幂;
-    // 假如当前市场是ETH/BTC，用户想以限价0.12345678901的价格购买0.0987654321个，从symbols接口中可知，对ETH/BTC交易对，amount的精度要求是10，price的精度要求是8;从currencies接口中可知，ETH和BTC的basePrecision都是18，则计算如下：
-    // 用户输入的价格0.12345678901，小数点收的有效位数为11,超过了8,应进行截断修改为0.12345678; 用户想要购买的数量为0.0987654321个，小数点后有效位数是10,刚好不超过amount的精度要求;
-    // 在进行上述处理后，将price 0.12345678*BTC的10的basePrecisio幂，得到上链price为123456780000000000,将amount 0.0987654321 *ETH的10的basePrecision幂，得到上链amount为98765432100000000。                                                                                                                            
-    // 若以限价单进行买卖时，price都是对应交易对中的quote currency，amount都是对应交易中的base currency（以ETH/BTC为例，base currency是指ETH，quote currency是指BTC）
-    // 若以市价单进行买卖，进行买操作时，amount对应的quote currency，进行卖操作时，amount对应的base currency。
+    // 上链数据只有整数,因此需要将满足小数点后位数精度要求的amount和price,分别按照currencies接口中basePrecision的要求转为整数,精度要求和转换方式如下：
+    // (1) 精度要求：期望买入的amount以及买入时的price,小数点后位数,不能超过symbols接口返回的precision的amount和price中的精度;
+    // (2) 在精度满足要求后,将amount和price变为整形数据：需要用amount和price分别乘以各自币种的10的basePrecision幂;
+    // 假如当前市场是ETH/BTC,用户想以限价0.12345678901的价格购买0.0987654321个,从symbols接口中可知,对ETH/BTC交易对,amount的精度要求是10,price的精度要求是8;从currencies接口中可知,ETH和BTC的basePrecision都是18,则计算如下：
+    // 用户输入的价格0.12345678901,小数点收的有效位数为11,超过了8,应进行截断修改为0.12345678; 用户想要购买的数量为0.0987654321个,小数点后有效位数是10,刚好不超过amount的精度要求;
+    // 在进行上述处理后,将price 0.12345678*BTC的10的basePrecisio幂,得到上链price为123456780000000000,将amount 0.0987654321 *ETH的10的basePrecision幂,得到上链amount为98765432100000000。                                                                                                                            
+    // 若以限价单进行买卖时,price都是对应交易对中的quote currency,amount都是对应交易中的base currency（以ETH/BTC为例,base currency是指ETH,quote currency是指BTC）
+    // 若以市价单进行买卖,进行买操作时,amount对应的quote currency,进行卖操作时,amount对应的base currency。
     // 验证签名
     var tr = new bytetrade_js.TransactionBuilder();
     tr.validate_type = 0;
@@ -831,11 +830,11 @@ Request:
        amount:12345678910000000                                 // 转出金额(注意：该数值计算参考下面的转换说明)
     }
     // 转换说明：
-    // 上链数据只有整数，因此需要将满足小数点后位数精度要求的amount，按照currencies接口中basePrecision的要求转为整数，精度要求和转换方式如下：
-    // (1) 精度要求：转账的amount小数点后位数，不能超过currencies接口中对应币的transferPrecision;
-    // (2) 在精度满足要求后，将amount变为整形数据：需要用amount乘以currencies接口返回的币种的10的basePrecision幂;
-    // 假如进行KCASH的转账，想转0.01234567891个KCASH，从currencies接口中，知道KCASH的basePrecision为18,transferPrecision为10,即转账的小数点后有效位数不能超过10, 
-    // 而0.01234567891的有效位数为11,因此需要对其进行截断，得到0.0123456789，然后乘以10的basePrecision幂，得到上链amount为123456780000000000。
+    // 上链数据只有整数,因此需要将满足小数点后位数精度要求的amount,按照currencies接口中basePrecision的要求转为整数,精度要求和转换方式如下：
+    // (1) 精度要求：转账的amount小数点后位数,不能超过currencies接口中对应币的transferPrecision;
+    // (2) 在精度满足要求后,将amount变为整形数据：需要用amount乘以currencies接口返回的币种的10的basePrecision幂;
+    // 假如进行KCASH的转账,想转0.01234567891个KCASH,从currencies接口中,知道KCASH的basePrecision为18,transferPrecision为10,即转账的小数点后有效位数不能超过10, 
+    // 而0.01234567891的有效位数为11,因此需要对其进行截断,得到0.0123456789,然后乘以10的basePrecision幂,得到上链amount为123456780000000000。
     var tr = new bytetrade_js.TransactionBuilder();
     tr.add_type_operation( "transfer", ob );
     tr.timestamp = Math.ceil(Date.now() / 1000);

@@ -99,7 +99,7 @@ currency list
         "fullname": "Bitcoin",
         "active": true,
         "basePrecision": 18,      // 在ByteTrade链上，1个BTC将表示为1000000000000000000的整数
-        "transferPrecision": 10,  // 在ByteTrade链上，进行转账时，转账数量转为连上的整数后，最后8位(basePrecision-transferPrecision)为0,即至少转100000000的整数倍
+        "transferPrecision": 10,  // 在ByteTrade链上，转账最小值为0.0000000001
         "externalPrecision": 8,   // 在BTC的链上，最小单位为0.00000001
         "chainType":"bitcoin",   
         "chainContractAddress": "",
@@ -126,7 +126,7 @@ currency list
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | false  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 
 响应数据:
 
@@ -167,7 +167,7 @@ ticker list
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | true  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | limit      | false  | int | asks或bids个数    |        |[1,100]|
 | type       | false  | string |深度的价格聚合度，step0时无聚合，step1\2\3\4\5分别代表聚合度为报价精度*10\100\1000\10000\100000|   step0    | step0，step1，step2，step3，step4，step5 |
 
@@ -224,7 +224,7 @@ depth dict
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | true  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | timeframe  | true  | string | K线类型    |        | 1m, 5m,15m,30m,1h,4h,1d,5d,1w,1M |
 | since      | false  | int | K线开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个kline|      ||
 | limit      | false  | int | K线数据个数    |  100      |[1,500]|
@@ -268,7 +268,7 @@ kline list
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | true  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | 获取trade开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个trade|        ||
 | limit      | false  | int | trades数据个数    |  100      |[1,500]|
 
@@ -337,7 +337,7 @@ balance list
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | false  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | 获取openorder的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个openorder|        ||
 | limit      | false  | int | openorder数据个数    |  100      |[1,100]|
 
@@ -386,7 +386,7 @@ open order list
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | false  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | 获取closedorder的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个closedorder|       ||
 | limit      | false  | int | closedorder数据个数    |  100      |[1,100]|
 
@@ -485,7 +485,7 @@ order info dict
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| symbol     | false  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | orderid    | false  | string | 订单id    |       | a7922889b77005bae42b48cd15db3849a1e89d4b, , ... |
 | since      | false  | int | 获取用户trade的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个trade|        ||
 | limit      | false  | int | 用户trade个数    |  100      |[1,100]|
@@ -533,7 +533,7 @@ matchresults info list
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的code    |       | 2, 3, ... |
+| code     | false  | string | currency的code    |       | 2, 3, ... |
 
 
 响应数据:
@@ -564,7 +564,7 @@ deposit address
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的code    |       | 2, 3, ... |
+| code     | false  | string | currency的code    |       | 2, 3, ... |
 | since      | false  | int | 获取用户withdraw的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个withdraw|        ||
 | limit      | false  | int | withdraw数据个数    |  100      |[1,100]|
 
@@ -608,7 +608,7 @@ withdrawal list
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的id    |       | 2, 3, ... |
+| code     | false  | string | currency的id    |       | 2, 3, ... |
 | since      | false  | int | 获取用户deposit的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个deposit|  0      ||
 | limit      | false  | int | deposit数据个数    |  100      |[1,100]|
 
@@ -653,7 +653,7 @@ deposit list
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
-| code     | false  | int | currency的id    |       | 2, 3, ... |
+| code     | false  | string | currency的id    |       | 2, 3, ... |
 | since      | false  | int | 获取用户transfer的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个transfer    |  0      ||
 | limit      | false  | int | transfer数据个数    |  100      |[1,100]|
 

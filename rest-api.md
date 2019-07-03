@@ -1,35 +1,35 @@
 
 ## API List
-| Content Type | Request Method | Request Type    | Description  | Signature Required |Sub-UID Allowed|
+| Content Type | Request Method | Request Type    | Description  | Signature Required |
 | ------------ | ----- | ------ | ----- | ----- |
-| Symbols&Currency        | [GET /symbols](#get-symbols-get-all-the-trading-symbols)  | GET | 交易对的计价货币和报价精度  |N |
-| Symbols&Currency        | [GET /currencies](#get-currencies-查询所有币种)  | GET | 交易币种列表  |N |
-| Market Data       | [GET /tickers](#get-tickers-查询全部symbol或单个symbol的24小时的价格变化)  | GET | 全部symbol或单个symbol的24小时的价格变化 | N |
-| Market Data       | [GET /depth](#get-depth-查询单个symbol的市场深度行情)  | GET | 单个symbol的市场深度行情 | N |
-| Market Data       | [GET /klines](#get-klines-查询单个symbol的K线)  | GET | 单个symbol的K线  | N |
-| Market Data       | [GET /trades](#get-trades-获取单个symbol的成交记录)  | GET | 单个symbol的成交记录 | N |
-|Account	|[GET /balance/](#get-balance-获取用户的balance)|	GET| 查询用户的账户状态| Y|
-|User Order Info	|[GET /orders/open/](#get-ordersopen-获取用户单个或者所有symbol的open订单)|GET|获取用户单个或者所有symbol的open订单|N|
-|User Order Info	|[GET /orders/closed/](#get-ordersclosed-获取用户单个或者所有symbol的closed订单)	|GET| 获取用户单个或者所有symbol的closed订单	|N|
-|User Order Info	|[GET /orders/{id}](#get-ordersid-获取指定id的订单详情)	|GET|根据orderid查询订单详情	|N|
-|User Order Info	|[GET /orders/trades](#get-orderstrades-获取用户的历史成交详情)	|GET|获取用户的历史成交详情	|N|
-|Withdraw/Deposit/Transfer Info	|[GET /depositaddress](#get-depositaddress-获取充值地址)	|GET|获取充值地址	N|
-|Withdraw/Deposit/Transfer Info	|[GET /withdrawals](#get-withdrawals-获取用户单个或者所有currency的提现记录)	|GET|查询提币信息|	N|
-|Withdraw/Deposit/Transfer Info	|[GET /deposits](#get-deposits-获取用户单个或者所有currency的充值记录)|GET| 	查询充币信息|N|
-|Withdraw/Deposit/Transfer Info |[GET /transfers](#get-transfers-获取用户单个或者所有currency的在bytetrade上的转账记录)	|GET|查询转账记录|N|
-|Trade	|[POST /transaction](#post-transaction-创建订单)|POST|	创建订单	|Y|
-|Trade	|[POST /transaction](#post-transaction-取消订单)|POST|	取消订单	|Y|
-|Withdraw/Transfer	|[POST /transaction](#post-transaction-申请提币)	|POST|申请提币|	Y|
-|Withdraw/Transfer	|[POST /transaction](#post-transaction-申请转账)	|POST|申请转账|Y|
+| Symbols&Currency        | [GET /symbols](#get-symbols-get-all-the-trading-symbols-in-bytetradecom)  | GET | Reference information of trading instrument, including base currency, quote precision, etc.  |N |
+| Symbols&Currency        | [GET /currencies](#get-currencies-get-currencys-supported-in-bytetradecom)  | GET | The list of currencies available  |N |
+| Market Data       | [GET /tickers](#get-tickers)  | GET | Trade summary of a trading day for all symbols or symbol | N |
+| Market Data       | [GET /depth](#get-depth-get-market-depth)  | GET | Market Depth of a symbol  | N |
+| Market Data       | [GET /klines](#get-klines-get-candlestick-data)   | GET | Kline of a symbol   | N |
+| Market Data       | [GET /trades](#get-trades-get-trade-records)  | GET | Trade records of a symbol| N |
+|Account	|[GET /balance/](#get-balance-get-balance-in-bytetradecom)|	GET| Get the balance of an account| Y|
+|User Order Info	|[GET /orders/open/](#get-ordersopen-get-open-orders-for-an-account)|GET|Get the open orders of an account|N|
+|User Order Info	|[GET /orders/closed/](#get-ordersclosed-get-closed-orders-for-an-account)	|GET|Get the closed orders of an account|N|
+|User Order Info	|[GET /orders/{id}](#get-ordersid-get-order-innfo)	|GET|Get the details of an order of an account	|N|
+|User Order Info	|[GET /orders/trades](#get-orderstrades-get-detail-match-results)	|GET|Get detail match results	|N|
+|Withdraw/Deposit/Transfer Info	|[GET /depositaddress](#get-depositaddress-get-deposit-address)	|GET|Get deposit address |N|
+|Withdraw/Deposit/Transfer Info	|[GET /withdrawals](#get-withdrawals-get-withdrawals-info)	|GET|Get withdrawals info|	N|
+|Withdraw/Deposit/Transfer Info	|[GET /deposits](#get-deposits-get-deposit-info)|GET| 	Get deposit info|N|
+|Withdraw/Deposit/Transfer Info |[GET /transfers](#get-transfers-get-transfer-info)	|GET|Get transfer info|N|
+|Trade	|[POST /transaction](#post-transaction-place-an-order	)|POST|	Place an order	|Y|
+|Trade	|[POST /transaction](#post-transaction-Cancel-an-order)|POST|	Cancel an order	|Y|
+|Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a whitdraw application	Y|
+|Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a transfer application|Y|
 
 
 
-####  GET /symbols Get all the trading symbols
+####  GET /symbols Get all the trading symbols in bytetrade.com
 
- 请求参数:
-(无)
+ Request:
+None
 
-响应数据:
+Response:
 ```
 symbol list
 ```
@@ -73,13 +73,13 @@ symbol list
 
 
 
-####  GET /currencies 查询所有币种
+####  GET /currencies Get currencys supported in bytetrade.com
 
- 请求参数:
+ Request:
 
-(无)
+None
 
- 响应数据:
+ Response:
 
 ```
 currency list
@@ -121,14 +121,14 @@ currency list
 
 
 
-#### GET /tickers 查询全部symbol或单个symbol的24小时的价格变化
-请求参数:
+#### GET /tickers
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
 
-响应数据:
+Response:
 
 ```
 ticker list
@@ -162,16 +162,16 @@ ticker list
 
 
 
-#### GET /depth 查询单个symbol的市场深度行情
-请求参数:
+#### GET /depth Get Market Depth
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | limit      | false  | int | asks或bids个数    |        |[1,100]|
 | type       | false  | string |深度的价格聚合度，step0时无聚合，step1\2\3\4\5分别代表聚合度为报价精度*10\100\1000\10000\100000|   step0    | step0，step1，step2，step3，step4，step5 |
 
-响应数据:
+Response:
 ```
 depth dict
 ```
@@ -219,18 +219,18 @@ depth dict
 
 
 
-#### GET /klines 查询单个symbol的K线
-请求参数:
+#### GET /klines Get Candlestick Data
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
-| timeframe  | true  | string | K线类型    |        | 1m, 5m,15m,30m,1h,4h,1d,5d,1w,1M |
+| timeframe  | true  | string | K线data type    |        | 1m, 5m,15m,30m,1h,4h,1d,5d,1w,1M |
 | since      | false  | int | K线开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个kline|      ||
 | limit      | false  | int | K线数据个数    |  100      |[1,500]|
 
 
-响应数据:
+Response:
 ```
 kline list
 ```
@@ -263,16 +263,16 @@ kline list
 
 
 
-#### GET /trades 获取单个symbol的成交记录
-请求参数:
+#### GET /trades  Get Trade records
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | 获取trade开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个trade|        ||
 | limit      | false  | int | trades数据个数    |  100      |[1,500]|
 
-响应数据:
+Response:
 ```
 trade list
 ```
@@ -298,15 +298,15 @@ trade list
 ```
 
 
-#### GET /balance 获取用户的balance
-请求参数:
+#### GET /balance  Get balance in bytetrade.com
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, ... |
 
 
-响应数据:
+Response:
 ```
 balance list
 ```
@@ -331,10 +331,10 @@ balance list
 
 
 
-#### GET /orders/open 获取用户单个或者所有symbol的open订单
-请求参数:
+#### GET /orders/open Get open orders for an account
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
@@ -342,7 +342,7 @@ balance list
 | limit      | false  | int | openorder数据个数    |  100      |[1,100]|
 
 
-响应数据:
+Response:
 ```
 open order list
 ```
@@ -380,10 +380,10 @@ open order list
 
 
 
-#### GET /orders/closed 获取用户单个或者所有symbol的closed订单
-请求参数:
+#### GET /orders/closed Get closed orders for an account
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
@@ -391,7 +391,7 @@ open order list
 | limit      | false  | int | closedorder数据个数    |  100      |[1,100]|
 
 
-响应数据:
+Response:
 ```
 closed order list
 ```
@@ -431,16 +431,16 @@ closed order list
 
 
 
-#### GET /orders/{id} 获取指定id的订单详情
-请求参数:
+#### GET /orders/{id}  Get Order Info
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | orderid     | true  | string | 订单id    |       | a7922889b77005bae42b48cd15db3849a1e89d4b, , ... |
 
 
 
-响应数据:
+Response:
 ```
 order info dict
 ```
@@ -479,10 +479,10 @@ order info dict
 
 
 
-#### GET /orders/trades 获取用户的历史成交详情
-请求参数:
+#### GET /orders/trades Get detail match results
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | symbol     | false  | int | 交易对symbol    |       | 68719476706, 4294967297, ... |
@@ -492,7 +492,7 @@ order info dict
 
 
 
-响应数据:
+Response:
 ```
 matchresults info list
 ```
@@ -527,16 +527,16 @@ matchresults info list
 
 
 
-#### GET /depositaddress 获取充值地址
-请求参数:
+#### GET /depositaddress Get deposit address
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | code     | false  | int | currency的code    |       | 2, 3, ... |
 
 
-响应数据:
+Response:
 ```
 deposit address
 ```
@@ -548,7 +548,7 @@ deposit address
     {
         "code": "2",                                                 // currency code
         "name": "ETH",
-        "chainType":"ethereum",                                    // 充值链类型，当前支持ethereum/naka/cmt/bitcoin
+        "chainType":"ethereum",                                    // 充值链data type，当前支持ethereum/naka/cmt/bitcoin
         "address": "0x10c03cde1395e8e1e7626b890384c9897f7f597b",   // address in terms of requested currency
         "tag": ""                                                  // tag / memo / paymentId for particular currencies (XRP, XMR, ...)
     }
@@ -558,17 +558,17 @@ deposit address
 
 
 
-#### GET /withdrawals 获取用户单个或者所有currency的提现记录
-请求参数:
+#### GET /withdrawals Get withdrawals info
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | code     | false  | int | currency的code    |       | 2, 3, ... |
 | since      | false  | int | 获取用户withdraw的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个withdraw|        ||
 | limit      | false  | int | withdraw数据个数    |  100      |[1,100]|
 
-响应数据:
+Response:
 ```
 withdrawal list
 ```
@@ -602,17 +602,17 @@ withdrawal list
 
 
 
-#### GET /deposits 获取用户单个或者所有currency的充值记录
-请求参数:
+#### GET /deposits Get deposit info
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | code     | false  | int | currency的id    |       | 2, 3, ... |
 | since      | false  | int | 获取用户deposit的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个deposit|  0      ||
 | limit      | false  | int | deposit数据个数    |  100      |[1,100]|
 
-响应数据:
+Response:
 ```
 deposit list
 ```
@@ -648,9 +648,9 @@ deposit list
 
 
 #### GET /transfers 获取用户单个或者所有currency的在bytetrade上的转账记录
-请求参数:
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | userid     | true  | string | 用户id    |       | Aquila, , ... |
 | code     | false  | int | currency的id    |       | 2, 3, ... |
@@ -659,7 +659,7 @@ deposit list
 
 * [bytetrade transfer structure](https://api-v2.bytetrade.com/transfers?userid=bytetrade_token_swaper)
 * [testnet bytetrade transfer structure](https://api-v2-test.bytetrade.com/transfers?userid=transfer_testnet)
-响应数据:
+Response:
 ```
 transfer list
 ```
@@ -686,10 +686,10 @@ transfer list
 
 
 
-#### POST /transaction 创建订单
-请求参数:
+#### POST /transaction  Place an order
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
@@ -735,10 +735,10 @@ transfer list
     //然后将trObject参数POST到服务器transaction的endpoint即可。
 ```
 
-#### POST /transaction 取消订单
-请求参数:
+#### POST /transaction Cancel an order
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的取消订单的transaction    |       |  |
 
@@ -769,10 +769,10 @@ transfer list
 ```
 
 
-#### POST /transaction 申请提币
-请求参数:
+#### POST /transaction Create a withdraw application
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
@@ -807,10 +807,10 @@ transfer list
 
 
 
-#### POST /transaction 申请转账
-请求参数:
+#### POST /transaction Create a transfer application
+Request:
 
-| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 

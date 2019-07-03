@@ -1,31 +1,30 @@
-Welcome to the bytetrade-official-api-docs wiki!
 
-## 接口列表
-| 接口数据类型 | 请求方法 | 类型     | 描述  | 需要验签  |
+## API List
+| Content Type | Request Method | Request Type    | Description  | Signature Required |Sub-UID Allowed|
 | ------------ | ----- | ------ | ----- | ----- |
-| 交易品种信息       | [GET /symbols](#get-symbols-查询所有交易对及精度)  | GET | 交易对的计价货币和报价精度  |N |
-| 交易品种信息       | [GET /currencies](#get-currencies-查询所有币种)  | GET | 交易币种列表  |N |
-| 市场行情       | [GET /tickers](#get-tickers-查询全部symbol或单个symbol的24小时的价格变化)  | GET | 全部symbol或单个symbol的24小时的价格变化 | N |
-| 市场行情       | [GET /depth](#get-depth-查询单个symbol的市场深度行情)  | GET | 单个symbol的市场深度行情 | N |
-| 市场行情       | [GET /klines](#get-klines-查询单个symbol的K线)  | GET | 单个symbol的K线  | N |
-| 市场行情       | [GET /trades](#get-trades-获取单个symbol的成交记录)  | GET | 单个symbol的成交记录 | N |
-|账户信息	|[GET /balance/](#get-balance-获取用户的balance)|	GET| 查询用户的账户状态| Y|
-|用户订单信息	|[GET /orders/open/](#get-ordersopen-获取用户单个或者所有symbol的open订单)|GET|获取用户单个或者所有symbol的open订单|N|
-|用户订单信息	|[GET /orders/closed/](#get-ordersclosed-获取用户单个或者所有symbol的closed订单)	|GET| 获取用户单个或者所有symbol的closed订单	|N|
-|用户订单信息	|[GET /orders/{id}](#get-ordersid-获取指定id的订单详情)	|GET|根据orderid查询订单详情	|N|
-|用户订单信息	|[GET /orders/trades](#get-orderstrades-获取用户的历史成交详情)	|GET|获取用户的历史成交详情	|N|
-|充提币及转币信息	|[GET /depositaddress](#get-depositaddress-获取充值地址)	|GET|获取充值地址	N|
-|充提币及转币信息	|[GET /withdrawals](#get-withdrawals-获取用户单个或者所有currency的提现记录)	|GET|查询提币信息|	N|
-|充提币及转币信息	|[GET /deposits](#get-deposits-获取用户单个或者所有currency的充值记录)|GET| 	查询充币信息|N|
-|充提币及转币信息	|[GET /transfers](#get-transfers-获取用户单个或者所有currency的在bytetrade上的转账记录)	|GET|查询转账记录|N|
-|交易	|[POST /transaction](#post-transaction-创建订单)|POST|	创建订单	|Y|
-|交易	|[POST /transaction](#post-transaction-取消订单)|POST|	取消订单	|Y|
-|提币和转账	|[POST /transaction](#post-transaction-申请提币)	|POST|申请提币|	Y|
-|提币和转账	|[POST /transaction](#post-transaction-申请转账)	|POST|申请转账|Y|
+| Symbols&Currency        | [GET /symbols](#get-symbols-get-all-the-trading-symbols)  | GET | 交易对的计价货币和报价精度  |N |
+| Symbols&Currency        | [GET /currencies](#get-currencies-查询所有币种)  | GET | 交易币种列表  |N |
+| Market Data       | [GET /tickers](#get-tickers-查询全部symbol或单个symbol的24小时的价格变化)  | GET | 全部symbol或单个symbol的24小时的价格变化 | N |
+| Market Data       | [GET /depth](#get-depth-查询单个symbol的市场深度行情)  | GET | 单个symbol的市场深度行情 | N |
+| Market Data       | [GET /klines](#get-klines-查询单个symbol的K线)  | GET | 单个symbol的K线  | N |
+| Market Data       | [GET /trades](#get-trades-获取单个symbol的成交记录)  | GET | 单个symbol的成交记录 | N |
+|Account	|[GET /balance/](#get-balance-获取用户的balance)|	GET| 查询用户的账户状态| Y|
+|User Order Info	|[GET /orders/open/](#get-ordersopen-获取用户单个或者所有symbol的open订单)|GET|获取用户单个或者所有symbol的open订单|N|
+|User Order Info	|[GET /orders/closed/](#get-ordersclosed-获取用户单个或者所有symbol的closed订单)	|GET| 获取用户单个或者所有symbol的closed订单	|N|
+|User Order Info	|[GET /orders/{id}](#get-ordersid-获取指定id的订单详情)	|GET|根据orderid查询订单详情	|N|
+|User Order Info	|[GET /orders/trades](#get-orderstrades-获取用户的历史成交详情)	|GET|获取用户的历史成交详情	|N|
+|Withdraw/Deposit/Transfer Info	|[GET /depositaddress](#get-depositaddress-获取充值地址)	|GET|获取充值地址	N|
+|Withdraw/Deposit/Transfer Info	|[GET /withdrawals](#get-withdrawals-获取用户单个或者所有currency的提现记录)	|GET|查询提币信息|	N|
+|Withdraw/Deposit/Transfer Info	|[GET /deposits](#get-deposits-获取用户单个或者所有currency的充值记录)|GET| 	查询充币信息|N|
+|Withdraw/Deposit/Transfer Info |[GET /transfers](#get-transfers-获取用户单个或者所有currency的在bytetrade上的转账记录)	|GET|查询转账记录|N|
+|Trade	|[POST /transaction](#post-transaction-创建订单)|POST|	创建订单	|Y|
+|Trade	|[POST /transaction](#post-transaction-取消订单)|POST|	取消订单	|Y|
+|Withdraw/Transfer	|[POST /transaction](#post-transaction-申请提币)	|POST|申请提币|	Y|
+|Withdraw/Transfer	|[POST /transaction](#post-transaction-申请转账)	|POST|申请转账|Y|
 
 
 
-####  GET /symbols 查询所有交易对及精度
+####  GET /symbols Get all the trading symbols
 
  请求参数:
 (无)

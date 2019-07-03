@@ -1,4 +1,3 @@
-Welcome to the bytetrade-official-api-docs wiki!
 
 ## 接口列表
 | 接口数据类型 | 请求方法 | 类型     | 描述  | 需要验签  |

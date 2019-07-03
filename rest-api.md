@@ -11,7 +11,7 @@
 |Account	|[GET /balance/](#get-balance-get-balance-in-bytetradecom)|	GET| Get the balance of an account| Y|
 |User Order Info	|[GET /orders/open/](#get-ordersopen-get-open-orders-for-an-account)|GET|Get the open orders of an account|N|
 |User Order Info	|[GET /orders/closed/](#get-ordersclosed-get-closed-orders-for-an-account)	|GET|Get the closed orders of an account|N|
-|User Order Info	|[GET /orders/{id}](#get-ordersid-get-order-innfo)	|GET|Get the details of an order of an account	|N|
+|User Order Info	|[GET /orders/{id}](#get-ordersid-get-order-info)	|GET|Get the details of an order of an account	|N|
 |User Order Info	|[GET /orders/trades](#get-orderstrades-get-detail-match-results)	|GET|Get detail match results	|N|
 |Withdraw/Deposit/Transfer Info	|[GET /depositaddress](#get-depositaddress-get-deposit-address)	|GET|Get deposit address |N|
 |Withdraw/Deposit/Transfer Info	|[GET /withdrawals](#get-withdrawals-get-withdrawals-info)	|GET|Get withdrawals info|	N|
@@ -263,7 +263,7 @@ kline list
 
 
 
-#### GET /trades  Get Trade records
+#### GET /trades Get Trade records
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -298,7 +298,7 @@ trade list
 ```
 
 
-#### GET /balance  Get balance in bytetrade.com
+#### GET /balance Get balance in bytetrade.com
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -431,7 +431,7 @@ closed order list
 
 
 
-#### GET /orders/{id}  Get Order Info
+#### GET /orders/{id} Get Order Info
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -647,7 +647,7 @@ deposit list
 
 
 
-#### GET /transfers 获取用户单个或者所有currency的在bytetrade上的转账记录
+#### GET /transfers Get transfer info
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -686,7 +686,7 @@ transfer list
 
 
 
-#### POST /transaction  Place an order
+#### POST /transaction Place an order
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |

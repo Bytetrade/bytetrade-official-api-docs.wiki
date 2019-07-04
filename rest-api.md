@@ -22,7 +22,9 @@
 |Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a whitdraw application	|Y|
 |Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a transfer application|Y|
 
-
+####  endpoint
+* mainchain https://api-v2.bytetrade.com
+* testchain https://api-v2-test.bytetrade.com
 
 ####  GET /symbols Get all the trading symbols in bytetrade.com
 
@@ -78,6 +80,11 @@ symbol list
  Request:
 
 None
+
+#### 其它说明
+1. 订单创建.订单创建.账户间转账.每次收取0.0003个BTT作为手续费用;
+2. 订单被撮合后.交易手续费费率如上述接口所述.为0.08%.
+ 
 
  Response:
 
@@ -387,6 +394,9 @@ Request:
 | symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | timestamp in ms to get closed order, If since is not sent, the most recent closed order will be returned.|       ||
 | limit      | false  | int | closedorder data size    |  100      |[1,100]|
+
+#### 其它说明
+1. 如果一个订单.没有任何成交而被取消.则此接口的查询结果中不会包含这个订单.即此接口仅返回完全成交的订单.以及有部分成交后被取消的订单.
 
 
 Response:
@@ -698,6 +708,13 @@ Request:
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
+
+#### 其它说明
+1. 订单被提交到链上后,会首先进行签名验证,验证无误后,返回提交成功的消息（注意,此时并不代表此订单被成功创建）,如果签名验证失败,则返回验证失败的消息;
+2. 在真正上链前,会进行价格精度、数量精度、账户余额的等检查,如果检查通过,才能上链成功,此时才生成此订单对应的orderId;
+3. 此订单具体情况可通过orders的相关接口进行查询.
+
+
 **trObjj生成步骤:**
 
 ```javascript
@@ -721,9 +738,9 @@ Request:
     // (2) 在精度满足要求后,将amount和price变为整形数据：需要用amount和price分别乘以各自币种的10的basePrecision幂;
     // 假如当前市场是ETH/BTC,用户想以限价0.12345678901的价格购买0.0987654321个,从symbols接口中可知,对ETH/BTC交易对,amount的精度要求是10,price的精度要求是8;从currencies接口中可知,ETH和BTC的basePrecision都是18,则计算如下：
     // 用户输入的价格0.12345678901,小数点收的有效位数为11,超过了8,应进行截断修改为0.12345678; 用户想要购买的数量为0.0987654321个,小数点后有效位数是10,刚好不超过amount的精度要求;
-    // 在进行上述处理后,将price 0.12345678*BTC的10的basePrecisio幂,得到上链price为123456780000000000,将amount 0.0987654321 *ETH的10的basePrecision幂,得到上链amount为98765432100000000。                                                                                                                            
+    // 在进行上述处理后,将price 0.12345678*BTC的10的basePrecisio幂,得到上链price为123456780000000000,将amount 0.0987654321 *ETH的10的basePrecision幂,得到上链amount为98765432100000000.                                                                                                                            
     // 若以限价单进行买卖时,price都是对应交易对中的quote currency,amount都是对应交易中的base currency（以ETH/BTC为例,base currency是指ETH,quote currency是指BTC）
-    // 若以市价单进行买卖,进行买操作时,amount对应的quote currency,进行卖操作时,amount对应的base currency。
+    // 若以市价单进行买卖,进行买操作时,amount对应的quote currency,进行卖操作时,amount对应的base currency.
     // 验证签名
     var tr = new bytetrade_js.TransactionBuilder();
     tr.validate_type = 0;
@@ -737,7 +754,7 @@ Request:
 
     trObject = JSON.stringify(tr_object);
     
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    //然后将trObject参数POST到服务器transaction的endpoint即可.
 ```
 
 #### POST /transaction Cancel an order
@@ -770,7 +787,7 @@ Request:
 
     trObject = JSON.stringify(tr_object);
     
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    //然后将trObject参数POST到服务器transaction的endpoint即可.
 ```
 
 
@@ -806,7 +823,7 @@ Request:
         if (!tr.signed) { tr.sign(); }
     var tr_object = tr.toObject();
     trObject = JSON.stringify(tr_object);
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    //然后将trObject参数POST到服务器transaction的endpoint即可.
 ```
 
 
@@ -834,7 +851,7 @@ Request:
     // (1) 精度要求：转账的amount小数点后位数,不能超过currencies接口中对应币的transferPrecision;
     // (2) 在精度满足要求后,将amount变为整形数据：需要用amount乘以currencies接口返回的币种的10的basePrecision幂;
     // 假如进行KCASH的转账,想转0.01234567891个KCASH,从currencies接口中,知道KCASH的basePrecision为18,transferPrecision为10,即转账的小数点后有效位数不能超过10, 
-    // 而0.01234567891的有效位数为11,因此需要对其进行截断,得到0.0123456789,然后乘以10的basePrecision幂,得到上链amount为123456780000000000。
+    // 而0.01234567891的有效位数为11,因此需要对其进行截断,得到0.0123456789,然后乘以10的basePrecision幂,得到上链amount为123456780000000000.
     var tr = new bytetrade_js.TransactionBuilder();
     tr.add_type_operation( "transfer", ob );
     tr.timestamp = Math.ceil(Date.now() / 1000);
@@ -847,6 +864,6 @@ Request:
         if (!tr.signed) { tr.sign(); }
     var tr_object = tr.toObject();
     trObject = JSON.stringify(tr_object);
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    //然后将trObject参数POST到服务器transaction的endpoint即可.
 ```
 

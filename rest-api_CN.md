@@ -708,46 +708,55 @@ transfer list
 3. 此订单具体情况可通过orders的相关接口进行查询。
 
 
-**trObjj生成步骤:**
+**请求响应例子:**
 
 ```javascript
-    // 构造订单对象
-    var ob  = {
-        fee : 90000,                                            // 手续费
-        creator: "user123",                                     // 操作人id
-        side : 2,                                               // 1:卖,2:买
-        order_type : 1,                                         // 1:limitOrder,2:marketOrder
-        market_name : 68719476706,                            // 市场
-        amount : 98765432100000000,                           // 数量(注意：该数值计算参考下面的转换说明)
-        price : 123456780000000000,                           // 价格，市场价传"0"即可(注意：该数值计算参考下面的转换说明)
-        now : Math.ceil(Date.now() / 1000),
-        expiration: Math.ceil(Date.now() / 1000) + 10,          // 过期时间
-        use_btt_as_fee: true,                                   // 是否使用btt作为手续费
-        freeze_btt_fee: 270000                                  // 当use_btt_as_fee为true时，冻结的手续费数额
-        };
-    // 转换说明：
-    // 上链数据只有整数，因此需要将满足小数点后位数精度要求的amount和price，分别按照currencies接口中basePrecision的要求转为整数，精度要求和转换方式如下：
-    // (1) 精度要求：期望买入的amount以及买入时的price，小数点后位数，不能超过symbols接口返回的precision的amount和price中的精度;
-    // (2) 在精度满足要求后，将amount和price变为整形数据：需要用amount和price分别乘以各自币种的10的basePrecision幂;
-    // 假如当前市场是ETH/BTC，用户想以限价0.12345678901的价格购买0.0987654321个，从symbols接口中可知，对ETH/BTC交易对，amount的精度要求是10，price的精度要求是8;从currencies接口中可知，ETH和BTC的basePrecision都是18，则计算如下：
-    // 用户输入的价格0.12345678901，小数点收的有效位数为11,超过了8,应进行截断修改为0.12345678; 用户想要购买的数量为0.0987654321个，小数点后有效位数是10,刚好不超过amount的精度要求;
-    // 在进行上述处理后，将price 0.12345678*BTC的10的basePrecisio幂，得到上链price为123456780000000000,将amount 0.0987654321 *ETH的10的basePrecision幂，得到上链amount为98765432100000000。                                                                                                                            
-    // 若以限价单进行买卖时，price都是对应交易对中的quote currency，amount都是对应交易中的base currency（以ETH/BTC为例，base currency是指ETH，quote currency是指BTC）
-    // 若以市价单进行买卖，进行买操作时，amount对应的quote currency，进行卖操作时，amount对应的base currency。
-    // 验证签名
-    var tr = new bytetrade_js.TransactionBuilder();
-    tr.validate_type = 0;
-    tr.dapp = "";                                               // dapp name
-    tr.add_type_operation( "order_create", ob );
-    tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.add_signer(privateKey);
-    tr.finalize().then(() => {
-    if (!tr.signed) { tr.sign(); }
-    var tr_object = tr.toObject();
+var utils = require('../utils/utils');
+var OrderManager = require('../manager/OrderManager');
+var PixiuManager = require('../manager/PixiuManager');
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
 
-    trObject = JSON.stringify(tr_object);
-    
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+
+function create_order() {
+    var tr = new bytetrade_js.TransactionBuilder();
+    var ob = {
+        fee: '300000000000000',   //0.0003 *1000000000000000000  fee
+        creator: test_userid,     // creator userid
+        side: 2,                  // 1:sell, 2:buy
+        order_type: 1,            // 1:limitOrder,2:marketOrder
+        market_name: 4294967297,
+        amount: '4310000000000000', // amount, which is represented as an integer on the chain, amount*10^basePrecision;
+        price: '83210000000000',    // price, which is represented as an integer on the chain, price*10^basePrecision;
+        now: Math.ceil(Date.now() / 1000),
+        expiration: Math.ceil(Date.now() / 1000) + 10,
+        use_btt_as_fee: false,
+        freeze_btt_fee: 0,
+        custom_no_btt_fee_rate: 8,
+        money_id: 2,   // quote currency
+        stock_id: 3    // base currency
+    }
+
+    tr.add_type_operation("order_create", ob);
+    tr.timestamp = Math.ceil(Date.now() / 1000);
+    tr.dapp="harvey1322";
+    tr.validate_type = 0;
+    tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
+    tr.finalize2();
+    if (!tr.signed) { tr.sign(); }
+    var trObj = tr.toObject();
+    console.log("id " + tr.id());
+    console.log(JSON.stringify(trObj));
+    OrderManager.transaction(trObj,function (err,data) {
+       if(err){
+           console.log("err:"+JSON.stringify(err));
+       }else{
+           console.log("success.");
+       }
+
+    })
+}
 ```
 
 #### POST /transaction 取消订单
@@ -757,30 +766,42 @@ transfer list
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的取消订单的transaction    |       |  |
 
-**trObj生成步骤:**
+**请求响应例子:**
 
 ```javascript
-    // 构造订单对象
-    var ob  = {
-        fee : 90000,                                            // 手续费
-        creator: "user123",                                     // 操作人id
-        order_id : "a7922889b77005bae42b48cd15db3849a1e89d4b",  // 订单id
-        market_name : 68719476706                               // 订单市场
-        };
- 
+    function cancel_order(order_id) {
     var tr = new bytetrade_js.TransactionBuilder();
-    tr.validate_type = 0;
-    tr.dapp = "";                                               // dapp name
-    tr.add_type_operation( "order_cancel", ob );
-    tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.add_signer(privateKey);
-    tr.finalize().then(() => {
-    if (!tr.signed) { tr.sign(); }
-    var tr_object = tr.toObject();
+    var ob = {
+        fee: '300000000000000',   
+        creator: test_userid,
+        side: 2,
+        order_type: 1,
+        market_name: 4294967297,
+        order_id: order_id,
+        money_id: 2,
+        stock_id: 3
+    }
 
-    trObject = JSON.stringify(tr_object);
-    
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    tr.add_type_operation("order_cancel", ob);
+
+    tr.timestamp = Math.ceil(Date.now() / 1000);
+    tr.dapp="harvey1322";
+    tr.validate_type = 0;
+    tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
+    tr.finalize2();
+    if (!tr.signed) { tr.sign(); }
+    var trObj = tr.toObject();
+    console.log("id " + tr.id());
+    console.log(JSON.stringify(trObj));
+    OrderManager.transaction(trObj,function (err,data) {
+        if(err){
+            console.log("err:"+JSON.stringify(err));
+        }else{
+            console.log("success.");
+        }
+
+    })
+}
 ```
 
 
@@ -791,32 +812,43 @@ transfer list
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
-**trObj生成步骤:**
+**请求响应例子:**
 
 ```javascript
+function withdraw() {
+    var tr = new bytetrade_js.TransactionBuilder();
+    var ob = {
+        fee: '300000000000000',
+        from: test_userid,
+        to_external_address: '0x4e52cb4aba1b507ed27ab046791eddee6d471b2d',
+        asset_type: 2,
+        amount: '20000000000000000'
+    }
 
-    // 构建提币对象
-    let tr = new Trbuilder()
-
-    tr.add_type_operation("withdraw", ob)
-    tr.dapp = "dapp";// dapp地址
-    tr.propose({
-        fee: 3000000000,
-        proposaler: "address",
+    tr.add_type_operation("withdraw", ob);
+    tr.propose({ fee: '300000000000000',
+        proposaler: test_userid,
         expiration_time: Math.ceil(Date.now() / 1000),
         proposed_ops: []
     });
-
     tr.timestamp = Math.ceil(Date.now() / 1000);
+    tr.dapp="harvey1322";
     tr.validate_type = 0;
+    tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
+    tr.finalize2();
+    if (!tr.signed) { tr.sign(); }
+    var trObj = tr.toObject();
+    console.log("id " + tr.id());
+    console.log(JSON.stringify(trObj));
+    PixiuManager.withdraw(1,'0x0000000000000000000000000000000000000000',trObj,'0x34aF13D89eBCdbc0548FdeB15e5FFF5c2eD93036',function (err,data) {
+        if(err){
+            console.log("err:"+JSON.stringify(err));
+        }else{
+            console.log(data);
+        }
 
-    tr.add_signer(privkey);
-    // 本地验证签名
-    tr.finalize().then(() => {
-        if (!tr.signed) { tr.sign(); }
-    var tr_object = tr.toObject();
-    trObject = JSON.stringify(tr_object);
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    })
+}
 ```
 
 
@@ -829,34 +861,39 @@ transfer list
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
-**trObj生成步骤:**
+**请求响应例子:**
 
 ```javascript
-    var ob={
-       fee : 900000,                                            // 手续费
-       from:"test001",                                          // 转出人id
-       to:"test099",                                            // 接收人id
-       asset_type:1,                                            // 资产id
-       amount:12345678910000000                                 // 转出金额(注意：该数值计算参考下面的转换说明)
-    }
-    // 转换说明：
-    // 上链数据只有整数，因此需要将满足小数点后位数精度要求的amount，按照currencies接口中basePrecision的要求转为整数，精度要求和转换方式如下：
-    // (1) 精度要求：转账的amount小数点后位数，不能超过currencies接口中对应币的transferPrecision;
-    // (2) 在精度满足要求后，将amount变为整形数据：需要用amount乘以currencies接口返回的币种的10的basePrecision幂;
-    // 假如进行KCASH的转账，想转0.01234567891个KCASH，从currencies接口中，知道KCASH的basePrecision为18,transferPrecision为10,即转账的小数点后有效位数不能超过10, 
-    // 而0.01234567891的有效位数为11,因此需要对其进行截断，得到0.0123456789，然后乘以10的basePrecision幂，得到上链amount为123456780000000000。
+function transfer(to,asset,amount,message) {
     var tr = new bytetrade_js.TransactionBuilder();
-    tr.add_type_operation( "transfer", ob );
+    var ob = {
+        fee: '300000000000000',
+        from: test_userid,
+        to: to,
+        asset_type: asset,
+        amount: amount,
+        message: message
+    }
+
+    tr.add_type_operation("transfer2", ob);
+
     tr.timestamp = Math.ceil(Date.now() / 1000);
+    tr.dapp="harvey1322";
     tr.validate_type = 0;
-    tr.dapp = "Sagittarius";
-    // 获取当前用户私钥对象
-    tr.add_signer(privkey);
-    // 本地验证签名
-    tr.finalize().then(() => {
-        if (!tr.signed) { tr.sign(); }
-    var tr_object = tr.toObject();
-    trObject = JSON.stringify(tr_object);
-    //然后将trObject参数POST到服务器transaction的endpoint即可。
+    tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
+    tr.finalize2();
+    if (!tr.signed) { tr.sign(); }
+    var trObj = tr.toObject();
+    console.log("id " + tr.id());
+    console.log(JSON.stringify(trObj));
+    OrderManager.transaction(trObj,function (err,data) {
+        if(err){
+            console.log("err:"+JSON.stringify(err));
+        }else{
+            console.log("success.");
+        }
+
+    })
+}
 ```
 

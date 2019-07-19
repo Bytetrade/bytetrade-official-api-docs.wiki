@@ -9,18 +9,19 @@
 | Market Data       | [GET /klines](#get-klines-get-candlestick-data)   | GET | Kline of a symbol   | N |
 | Market Data       | [GET /trades](#get-trades-get-trade-records)  | GET | Trade records of a symbol| N |
 |Account	|[GET /balance/](#get-balance-get-balance-in-bytetradecom)|	GET| Get the balance of an account| Y|
-|User Order Info	|[GET /orders/open/](#get-ordersopen-get-open-orders-for-an-account)|GET|Get the open orders of an account|N|
-|User Order Info	|[GET /orders/closed/](#get-ordersclosed-get-closed-orders-for-an-account)	|GET|Get the closed orders of an account|N|
+|User Order Info	|[GET /orders/all](#get-ordersopen-get-open-and-closed-orders-for-an-account)|GET|Get the open and closed orders of an account|N|
+|User Order Info	|[GET /orders/open](#get-ordersopen-get-open-orders-for-an-account)|GET|Get the open orders of an account|N|
+|User Order Info	|[GET /orders/closed](#get-ordersclosed-get-closed-orders-for-an-account)	|GET|Get the closed orders of an account|N|
 |User Order Info	|[GET /orders/{id}](#get-ordersid-get-order-info)	|GET|Get the details of an order of an account	|N|
 |User Order Info	|[GET /orders/trades](#get-orderstrades-get-detail-match-results)	|GET|Get detail match results	|N|
 |Withdraw/Deposit/Transfer Info	|[GET /depositaddress](#get-depositaddress-get-deposit-address)	|GET|Get deposit address |N|
 |Withdraw/Deposit/Transfer Info	|[GET /withdrawals](#get-withdrawals-get-withdrawals-info)	|GET|Get withdrawals info|	N|
 |Withdraw/Deposit/Transfer Info	|[GET /deposits](#get-deposits-get-deposit-info)|GET| 	Get deposit info|N|
 |Withdraw/Deposit/Transfer Info |[GET /transfers](#get-transfers-get-transfer-info)	|GET|Get transfer info|N|
-|Trade	|[POST /transaction](#post-transaction-place-an-order	)|POST|	Place an order	|Y|
-|Trade	|[POST /transaction](#post-transaction-Cancel-an-order)|POST|	Cancel an order	|Y|
-|Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a whitdraw application	|Y|
-|Withdraw/Transfer	|[POST /transaction](#post-transaction-create-a-withdraw-application)	|POST|Create a transfer application|Y|
+|Trade	|[POST /transaction/createorder](#post-transaction-createorder-place-an-order	)|POST|	Place an order	|Y|
+|Trade	|[POST /transaction/cancelorder](#post-transaction-cancelorder-Cancel-an-order)|POST|	Cancel an order	|Y|
+|Withdraw	|[POST /transaction/withdraw](#post-transaction-withdraw-create-a-withdraw-application)	|POST|Create a whitdraw application	|Y|
+|Transfer	|[POST /transaction/transfer](#post-transaction-transfer-create-a-transfer-application)	|POST|Create a transfer application|Y|
 
 ####  endpoint
 * mainchain https://api-v2.bytetrade.com
@@ -109,6 +110,7 @@ Example:
         "basePrecision": 18,      // in ByteTrade chain, 1 BTC is expressed as 1000000000000000000 integer
         "transferPrecision": 10,  // when transfer in in ByteTrade chain,  the minimum is 0.0000000001
         "externalPrecision": 8,   // in BTC chain, the minimum is 0.00000001
+        "fee":"53004",            // withdraw fee, only valid for BTC
         "chainType":"bitcoin",   
         "chainContractAddress": "",
         "limits": {
@@ -292,6 +294,7 @@ Example:
 [
     {
       "id": "6863a873ed87443bfc8bd759451d5c9ec4a2dafc",          // string trade id
+      "orderid": "e0bfe265bab9ac017a867eceff9f5b3464053972",     // sring order id
       "timestamp": 1559633809458,               // Unix timestamp in milliseconds
       "datetime": "2019-06-04T07:36:49.458Z",   // ISO8601 datetime with milliseconds
       "symbol": "68719476706",                    // symbol
@@ -331,6 +334,55 @@ Example:
       "used": "0.03",                          // money on hold, locked, frozen or pending
       "total": "0.26"                          // total balance (free + used)
     }
+]
+```
+
+
+#### GET /orders/all Get open and closed orders for an account
+Request:
+
+| Param   | required  | data type     | description    | default   | value range   |
+| ------  | ----- | ------ | ------  | ----- | -------  |
+| userid     | true  | string | userid    |       | Aquila, , ... |
+| symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
+| since      | false  | int | timestamp in ms to get open and closed order, If since is not sent, the most recent order will be returned.|        ||
+| limit      | false  | int | order data size    |  100      |[1,100]|
+
+
+Response:
+```
+open order list
+```
+
+* [bytetrade_allorder structure](https://api-v2.bytetrade.com/orders/all?userid=bytetrade_token_swaper)
+* [testnet bytetrade allorder structure](https://api-v2-test.bytetrade.com/orders/all?userid=transfer_testnet)
+
+Example:
+```JavaScript
+[
+    {
+        "id":                "12345-67890:09876/54321", // string
+        "txid":              "42d225b12d97441e709c741e1f99b377ec3a3822"   // tx_id in bytetrade
+        "datetime":          "2017-08-17 12:42:48.000", // ISO8601 datetime of "timestamp" with milliseconds
+        "timestamp":          1502962946216, // order placing/opening Unix timestamp in milliseconds
+        "lastTradeTimestamp": 1502962956216, // Unix timestamp of the most recent trade on this order
+        "status":     "open",         // "open"
+        "symbol":     "68719476706",  // symbol Id
+        "name":       "ETH/BTC",      // symbol name
+        "type":       "limit",        // "market", "limit"
+        "side":       "buy",          // "buy", "sell"
+        "price":       "0.029",       // float price in quote currency
+        "average":     "0",
+        "amount":      "0.000294",    // ordered amount of base currency
+        "filled":      "0",           // filled amount of base currency
+        "remaining":   "0.000294",    // remaining amount to fill
+        "cost":       "0",            // "filled" * "price" (filling price used where available)
+        "fee": {                      // fee info, if available
+            "code": "32",             // which currency the fee is (usually quote)
+            "name": "BTC",
+            "cost": "0",             // the fee amount in that currency
+            "rate": "0",             // the fee rate (if available)
+        }
 ]
 ```
 
@@ -394,9 +446,6 @@ Request:
 | symbol     | false  | string | symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | timestamp in ms to get closed order, If since is not sent, the most recent closed order will be returned.|       ||
 | limit      | false  | int | closedorder data size    |  100      |[1,100]|
-
-#### Other instructions
-1. If an order is cancelled without any transaction, the return of interface will not include the order. The interface only returns the order that was completely filled, and the order that was cancelled after partial transaction.
 
 
 Response:
@@ -518,7 +567,6 @@ Example:
         "symbol":       "4294967297",                                  // symbol
         "name":         "ETH/BTC",                                   // symbol name
         "order":        "d891f26f8cbc08e27434eb9ab9fb937ee1e7e438",  // string order id or undefined/None/null
-        "type":         "limit",                                     // order type, "market", "limit" or undefined/None/null
         "side":         "sell",                                      // direction of the trade, "buy" or "sell"
         "takerOrMaker": "taker",                                     // string, "taker" or "maker"
         "price":        "0.00007412",                                // float price in quote currency
@@ -701,7 +749,7 @@ Example:
 
 
 
-#### POST /transaction Place an order
+#### POST /transaction/createorder Place an order
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -766,7 +814,7 @@ function create_order() {
 }
 ```
 
-#### POST /transaction Cancel an order
+#### POST /transaction/cancelorder Cancel an order
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -812,7 +860,7 @@ Request:
 ```
 
 
-#### POST /transaction Create a withdraw application
+#### POST /transaction/withdraw Create a withdraw application
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
@@ -861,7 +909,7 @@ function withdraw() {
 
 
 
-#### POST /transaction Create a transfer application
+#### POST /transaction/transfer Create a transfer application
 Request:
 
 | Param   | required  | data type     | description    | default   | value range   |

@@ -9,18 +9,19 @@
 | 市场行情       | [GET /klines](#get-klines-查询单个symbol的K线)  | GET | 单个symbol的K线  | N |
 | 市场行情       | [GET /trades](#get-trades-获取单个symbol的成交记录)  | GET | 单个symbol的成交记录 | N |
 |账户信息	|[GET /balance/](#get-balance-获取用户的balance)|	GET| 查询用户的账户状态| Y|
-|用户订单信息	|[GET /orders/open/](#get-ordersopen-获取用户单个或者所有symbol的open订单)|GET|获取用户单个或者所有symbol的open订单|N|
-|用户订单信息	|[GET /orders/closed/](#get-ordersclosed-获取用户单个或者所有symbol的closed订单)	|GET| 获取用户单个或者所有symbol的closed订单	|N|
+|用户订单信息	|[GET /orders/all](#get-ordersopen-获取用户单个或者所有symbol的open和closed订单)|GET|获取用户单个或者所有symbol的open和closed订单|N|
+|用户订单信息	|[GET /orders/open](#get-ordersopen-获取用户单个或者所有symbol的open订单)|GET|获取用户单个或者所有symbol的open订单|N|
+|用户订单信息	|[GET /orders/closed](#get-ordersclosed-获取用户单个或者所有symbol的closed订单)	|GET| 获取用户单个或者所有symbol的closed订单	|N|
 |用户订单信息	|[GET /orders/{id}](#get-ordersid-获取指定id的订单详情)	|GET|根据orderid查询订单详情	|N|
 |用户订单信息	|[GET /orders/trades](#get-orderstrades-获取用户的历史成交详情)	|GET|获取用户的历史成交详情	|N|
 |充提币及转币信息	|[GET /depositaddress](#get-depositaddress-获取充值地址)	|GET|获取充值地址	N|
 |充提币及转币信息	|[GET /withdrawals](#get-withdrawals-获取用户单个或者所有currency的提现记录)	|GET|查询提币信息|	N|
 |充提币及转币信息	|[GET /deposits](#get-deposits-获取用户单个或者所有currency的充值记录)|GET| 	查询充币信息|N|
 |充提币及转币信息	|[GET /transfers](#get-transfers-获取用户单个或者所有currency的在bytetrade上的转账记录)	|GET|查询转账记录|N|
-|交易	|[POST /transaction](#post-transaction-创建订单)|POST|	创建订单	|Y|
-|交易	|[POST /transaction](#post-transaction-取消订单)|POST|	取消订单	|Y|
-|提币和转账	|[POST /transaction](#post-transaction-申请提币)	|POST|申请提币|	Y|
-|提币和转账	|[POST /transaction](#post-transaction-申请转账)	|POST|申请转账|Y|
+|交易	|[POST /transaction/createorder](#post-transaction-createorder-创建订单)|POST|	创建订单	|Y|
+|交易	|[POST /transaction/cancelorder](#post-transaction-cancelorder-取消订单)|POST|	取消订单	|Y|
+|提币	|[POST /transaction/withdraw](#post-transaction-withdraw-申请提币)	|POST|申请提币|	Y|
+|转账	|[POST /transaction/transfer](#post-transaction-transfer-申请转账)	|POST|申请转账|Y|
 
 ####  访问地址
 * 正式链 https://api-v2.bytetrade.com
@@ -99,7 +100,7 @@ currency list
 ```JavaScript
 [
       {
-        "code": "32",         // currency id, unique，在其它接口中，如果需要使用currency信息，请使用这个id
+        "code": "32",       // currency id, unique，在其它接口中，如果需要使用currency信息，请使用这个id
         "name": "BTC",      // currency name, non-unique
         "type": "crypto",
         "fullname": "Bitcoin",
@@ -107,6 +108,7 @@ currency list
         "basePrecision": 18,      // 在ByteTrade链上，1个BTC将表示为1000000000000000000的整数
         "transferPrecision": 10,  // 在ByteTrade链上，转账最小值为0.0000000001
         "externalPrecision": 8,   // 在BTC的链上，最小单位为0.00000001
+        "fee":"53004",            // withdraw fee, only valid for BTC
         "chainType":"bitcoin",   
         "chainContractAddress": "",
         "limits": {
@@ -291,6 +293,7 @@ trade list
 [
     {
       "id": "6863a873ed87443bfc8bd759451d5c9ec4a2dafc",          // string trade id
+      "orderid": "e0bfe265bab9ac017a867eceff9f5b3464053972",     // sring order id
       "timestamp": 1559633809458,               // Unix timestamp in milliseconds
       "datetime": "2019-06-04T07:36:49.458Z",   // ISO8601 datetime with milliseconds
       "symbol": "68719476706",                    // symbol
@@ -333,6 +336,53 @@ balance list
 ]
 ```
 
+
+#### GET /orders/all 获取用户单个或者所有symbol的open和closed订单
+请求参数:
+
+| 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| ------  | ----- | ------ | ------  | ----- | -------  |
+| userid     | true  | string | 用户id    |       | Aquila, , ... |
+| symbol     | false  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
+| since      | false  | int | 获取order的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个order|        ||
+| limit      | false  | int | order数据个数    |  100      |[1,100]|
+
+
+响应数据:
+```
+order list
+```
+
+* [bytetrade allorder structure](https://api-v2.bytetrade.com/orders/all?userid=bytetrade_token_swaper)
+* [testnet bytetrade allorder structure](https://api-v2-test.bytetrade.com/orders/all?userid=transfer_testnet)
+请求响应例子:
+```JavaScript
+[
+    {
+        "id":                "12345-67890:09876/54321", // string
+        "txid":              "42d225b12d97441e709c741e1f99b377ec3a3822"   // tx_id in bytetrade
+        "datetime":          "2017-08-17 12:42:48.000", // ISO8601 datetime of "timestamp" with milliseconds
+        "timestamp":          1502962946216, // order placing/opening Unix timestamp in milliseconds
+        "lastTradeTimestamp": 1502962956216, // Unix timestamp of the most recent trade on this order
+        "status":     "open",         // "open"
+        "symbol":     "68719476706",  // symbol Id
+        "name":       "ETH/BTC",      // symbol name
+        "type":       "limit",        // "market", "limit"
+        "side":       "buy",          // "buy", "sell"
+        "price":       "0.029",       // float price in quote currency
+        "average":     "0",
+        "amount":      "0.000294",    // ordered amount of base currency
+        "filled":      "0",           // filled amount of base currency
+        "remaining":   "0.000294",    // remaining amount to fill
+        "cost":       "0",            // "filled" * "price" (filling price used where available)
+        "fee": {                      // fee info, if available
+            "code": "32",             // which currency the fee is (usually quote)
+            "name": "BTC",
+            "cost": "0",             // the fee amount in that currency
+            "rate": "0",             // the fee rate (if available)
+        }
+]
+```
 
 
 
@@ -395,9 +445,6 @@ open order list
 | symbol     | false  | string | 交易对symbol    |       | 68719476706, 4294967297, ... |
 | since      | false  | int | 获取closedorder的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个closedorder|       ||
 | limit      | false  | int | closedorder数据个数    |  100      |[1,100]|
-
-#### 其它说明
-1. 如果一个订单，没有任何成交而被取消，则此接口的查询结果中不会包含这个订单，即此接口仅返回完全成交的订单，以及有部分成交后被取消的订单。
 
 
 响应数据:
@@ -518,7 +565,6 @@ matchresults info list
         "symbol":       "4294967297",                                  // symbol
         "name":         "ETH/BTC",                                   // symbol name
         "order":        "d891f26f8cbc08e27434eb9ab9fb937ee1e7e438",  // string order id or undefined/None/null
-        "type":         "limit",                                     // order type, "market", "limit" or undefined/None/null
         "side":         "sell",                                      // direction of the trade, "buy" or "sell"
         "takerOrMaker": "taker",                                     // string, "taker" or "maker"
         "price":        "0.00007412",                                // float price in quote currency
@@ -695,7 +741,7 @@ transfer list
 
 
 
-#### POST /transaction 创建订单
+#### POST /transaction/createorder 创建订单
 请求参数:
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
@@ -759,7 +805,7 @@ function create_order() {
 }
 ```
 
-#### POST /transaction 取消订单
+#### POST /transaction/cancelorder 取消订单
 请求参数:
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
@@ -805,7 +851,7 @@ function create_order() {
 ```
 
 
-#### POST /transaction 申请提币
+#### POST /transaction/withdraw 申请提币
 请求参数:
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
@@ -854,7 +900,7 @@ function withdraw() {
 
 
 
-#### POST /transaction 申请转账
+#### POST /transaction/transfer 申请转账
 请求参数:
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |

@@ -292,8 +292,9 @@ trade list
 ```JavaScript
 [
     {
-      "id": "6863a873ed87443bfc8bd759451d5c9ec4a2dafc",          // string trade id
-      "orderid": "e0bfe265bab9ac017a867eceff9f5b3464053972",     // sring order id
+      "id": "6863a873ed87443bfc8bd759451d5c9ec4a2dafc",        // string trade id
+      "txid":"909108605661dfd3e6d85ae2a9faceb524dce733",       // transaction id in bytetrade
+      "order": "e0bfe265bab9ac017a867eceff9f5b3464053972",     // sring order id
       "timestamp": 1559633809458,               // Unix timestamp in milliseconds
       "datetime": "2019-06-04T07:36:49.458Z",   // ISO8601 datetime with milliseconds
       "symbol": "68719476706",                    // symbol
@@ -559,7 +560,7 @@ matchresults info list
 [
     {
         "id":           "3b185509047d385381fa1ec4d975ebb0d41c97c3",  // string trade id
-        "txid":         "909108605661dfd3e6d85ae2a9faceb524dce733",  // tx_id in bytetrade
+        "txid":         "909108605661dfd3e6d85ae2a9faceb524dce733",  // transaction id in bytetrade
         "timestamp":    1502962946216,                               // Unix timestamp in milliseconds
         "datetime":     "2017-08-17 12:42:48.000",                   // ISO8601 datetime with milliseconds
         "symbol":       "4294967297",                                  // symbol

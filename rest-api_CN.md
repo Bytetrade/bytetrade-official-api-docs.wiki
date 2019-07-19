@@ -9,7 +9,7 @@
 | 市场行情       | [GET /klines](#get-klines-查询单个symbol的K线)  | GET | 单个symbol的K线  | N |
 | 市场行情       | [GET /trades](#get-trades-获取单个symbol的成交记录)  | GET | 单个symbol的成交记录 | N |
 |账户信息	|[GET /balance/](#get-balance-获取用户的balance)|	GET| 查询用户的账户状态| Y|
-|用户订单信息	|[GET /orders/all](#get-ordersopen-获取用户单个或者所有symbol的open和closed订单)|GET|获取用户单个或者所有symbol的open和closed订单|N|
+|用户订单信息	|[GET /orders/all](#get-ordersall-获取用户单个或者所有symbol的open和closed订单)|GET|获取用户单个或者所有symbol的open和closed订单|N|
 |用户订单信息	|[GET /orders/open](#get-ordersopen-获取用户单个或者所有symbol的open订单)|GET|获取用户单个或者所有symbol的open订单|N|
 |用户订单信息	|[GET /orders/closed](#get-ordersclosed-获取用户单个或者所有symbol的closed订单)	|GET| 获取用户单个或者所有symbol的closed订单	|N|
 |用户订单信息	|[GET /orders/{id}](#get-ordersid-获取指定id的订单详情)	|GET|根据orderid查询订单详情	|N|
@@ -18,10 +18,10 @@
 |充提币及转币信息	|[GET /withdrawals](#get-withdrawals-获取用户单个或者所有currency的提现记录)	|GET|查询提币信息|	N|
 |充提币及转币信息	|[GET /deposits](#get-deposits-获取用户单个或者所有currency的充值记录)|GET| 	查询充币信息|N|
 |充提币及转币信息	|[GET /transfers](#get-transfers-获取用户单个或者所有currency的在bytetrade上的转账记录)	|GET|查询转账记录|N|
-|交易	|[POST /transaction/createorder](#post-transaction-createorder-创建订单)|POST|	创建订单	|Y|
-|交易	|[POST /transaction/cancelorder](#post-transaction-cancelorder-取消订单)|POST|	取消订单	|Y|
-|提币	|[POST /transaction/withdraw](#post-transaction-withdraw-申请提币)	|POST|申请提币|	Y|
-|转账	|[POST /transaction/transfer](#post-transaction-transfer-申请转账)	|POST|申请转账|Y|
+|交易	|[POST /transaction/createorder](#post-transactioncreateorder-创建订单)|POST|	创建订单	|Y|
+|交易	|[POST /transaction/cancelorder](#post-transactioncancelorder-取消订单)|POST|	取消订单	|Y|
+|提币	|[POST /transaction/withdraw](#post-transactionwithdraw-申请提币)	|POST|申请提币|	Y|
+|转账	|[POST /transaction/transfer](#post-transactiontransfer-申请转账)	|POST|申请转账|Y|
 
 ####  访问地址
 * 正式链 https://api-v2.bytetrade.com

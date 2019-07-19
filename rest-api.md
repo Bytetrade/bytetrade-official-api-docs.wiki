@@ -9,7 +9,7 @@
 | Market Data       | [GET /klines](#get-klines-get-candlestick-data)   | GET | Kline of a symbol   | N |
 | Market Data       | [GET /trades](#get-trades-get-trade-records)  | GET | Trade records of a symbol| N |
 |Account	|[GET /balance/](#get-balance-get-balance-in-bytetradecom)|	GET| Get the balance of an account| Y|
-|User Order Info	|[GET /orders/all](#get-ordersopen-get-open-and-closed-orders-for-an-account)|GET|Get the open and closed orders of an account|N|
+|User Order Info	|[GET /orders/all](#get-ordersall-get-open-and-closed-orders-for-an-account)|GET|Get the open and closed orders of an account|N|
 |User Order Info	|[GET /orders/open](#get-ordersopen-get-open-orders-for-an-account)|GET|Get the open orders of an account|N|
 |User Order Info	|[GET /orders/closed](#get-ordersclosed-get-closed-orders-for-an-account)	|GET|Get the closed orders of an account|N|
 |User Order Info	|[GET /orders/{id}](#get-ordersid-get-order-info)	|GET|Get the details of an order of an account	|N|
@@ -18,10 +18,10 @@
 |Withdraw/Deposit/Transfer Info	|[GET /withdrawals](#get-withdrawals-get-withdrawals-info)	|GET|Get withdrawals info|	N|
 |Withdraw/Deposit/Transfer Info	|[GET /deposits](#get-deposits-get-deposit-info)|GET| 	Get deposit info|N|
 |Withdraw/Deposit/Transfer Info |[GET /transfers](#get-transfers-get-transfer-info)	|GET|Get transfer info|N|
-|Trade	|[POST /transaction/createorder](#post-transaction-createorder-place-an-order	)|POST|	Place an order	|Y|
-|Trade	|[POST /transaction/cancelorder](#post-transaction-cancelorder-Cancel-an-order)|POST|	Cancel an order	|Y|
-|Withdraw	|[POST /transaction/withdraw](#post-transaction-withdraw-create-a-withdraw-application)	|POST|Create a whitdraw application	|Y|
-|Transfer	|[POST /transaction/transfer](#post-transaction-transfer-create-a-transfer-application)	|POST|Create a transfer application|Y|
+|Trade	|[POST /transaction/createorder](#post-transactioncreateorder-place-an-order	)|POST|	Place an order	|Y|
+|Trade	|[POST /transaction/cancelorder](#post-transactioncancelorder-Cancel-an-order)|POST|	Cancel an order	|Y|
+|Withdraw	|[POST /transaction/withdraw](#post-transactionwithdraw-create-a-withdraw-application)	|POST|Create a whitdraw application	|Y|
+|Transfer	|[POST /transaction/transfer](#post-transactiontransfer-create-a-transfer-application)	|POST|Create a transfer application|Y|
 
 ####  endpoint
 * mainchain https://api-v2.bytetrade.com

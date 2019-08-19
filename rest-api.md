@@ -755,8 +755,23 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| trObj     | true  | string | Signed and serialized transaction  |       |  |
+| trObj     | true  | string | Transaction with serialized signature information |       |  |
 
+| Transaction Param   | required  | data type      | description    | default   | value range    |
+| ------  | ----- | ------ | ------  | ----- | -------  |
+| fee     | true  | uint128 | The amount of packing fee BTT required to create a transaction, expressed in an integer format on the chain   |  300000000000000     |  |
+| creator     | true  | string | username   |       |  |
+| side     | true  | uint8 | order direction    |       | 1:sell, 2:buy |
+| order_type     | true  | uint8 | order type    |       | 1:limitOrder,2:marketOrder |
+| market_name     | true  | string | market name, corresponding to the name field in the symbols interface    |       |  |
+| amount     | true  | uint128 | the number of the currency traded, expressed in an integer format on the chain     |       |  |
+| price     | true  | uint128 | the price of the currency of the transaction, expressed in an integer format on the chain    |       |  |
+| now     | true  | string | current time, format is %Y-%m-%dT%H:%M:%S    |       |  |
+| use_btt_as_fee     | true  | bool | whether to use BTT as a transaction fee    |  false     |  |
+| freeze_btt_fee     | false  | uint128 | the number of BTT that need to be frozen when using BTT as a transaction fee    |       |  |
+| custom_no_btt_fee_rate     | false  | uint128 | BTT transaction rate when using BTT as transaction fee    |       |  |
+| money_id     | true  | uint32 | quote currency, corresponding to the quote field in the symbols interface     |       | 1, 2, 3, ...  |
+| stock_id     | true  | uint32 | base currency, corresponding to the base field in the symbols interface     |       | 1, 2, 3, ...   |
 
 #### Other instructions
 1. After the order is submitted to the chain, the signature verification will be performed first. After the verification is correct, the message of successful submission is returned (note that this does not represent that the order was successfully created). If the signature verification fails, the verification failure message is returned;
@@ -767,13 +782,10 @@ Request:
 **Example:**
 
 ```javascript
-var utils = require('../utils/utils');
-var OrderManager = require('../manager/OrderManager');
-var PixiuManager = require('../manager/PixiuManager');
 var bytetrade_js = require('../utils/bytetrade.min.js');
 var test_userid='harvey1340';
 var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
-
+var dapp_name = 'Sagittarius';
 
 function create_order() {
     var tr = new bytetrade_js.TransactionBuilder();
@@ -782,7 +794,7 @@ function create_order() {
         creator: test_userid,     // creator userid
         side: 2,                  // 1:sell, 2:buy
         order_type: 1,            // 1:limitOrder,2:marketOrder
-        market_name: 4294967297,
+        market_name: "KCASH/ETH",
         amount: '4310000000000000', // amount, which is represented as an integer on the chain, amount*10^basePrecision;
         price: '83210000000000',    // price, which is represented as an integer on the chain, price*10^basePrecision;
         now: Math.ceil(Date.now() / 1000),
@@ -796,22 +808,18 @@ function create_order() {
 
     tr.add_type_operation("order_create", ob);
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    OrderManager.transaction(trObj,function (err,data) {
-       if(err){
-           console.log("err:"+JSON.stringify(err));
-       }else{
-           console.log("success.");
-       }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {
+        'trObj': signedTransaction,
+    };
+    // next step is POST request to /transaction/createorder endpoint
 }
 ```
 
@@ -820,18 +828,30 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| trObj     | true  | string | Signed and serialized transaction   |       |  |
+| trObj     | true  | string | Transaction with serialized signature information  |       |  |
+
+| Transaction Param   | required  | data type      | description    | default   | value range    |
+| ------  | ----- | ------ | ------  | ----- | -------  |
+| fee     | true  | uint128 | The amount of packing fee BTT required to create a transaction, expressed in an integer format on the chain   |  300000000000000     |  |
+| creator     | true  | string | username    |       |  |
+| market_name     | true  | string | market name, corresponding to the name field in the symbols interface    |       |  |
+| order_id     | true  | uint128 | order id, corresponding to the id field in the orders/open interface   |       |  |
+| money_id     | true  | uint32 | quote currency, corresponding to the quote field in the symbols interface   |       | 1, 2, 3, ...  |
+| stock_id     | true  | uint32 | base currency, corresponding to the base field in the symbols interface    |       | 1, 2, 3, ...   |
 
 **Example:**
 
 ```javascript
-    function cancel_order(order_id) {
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
+var dapp_name = 'Sagittarius';
+
+function cancel_order(order_id) {
     var tr = new bytetrade_js.TransactionBuilder();
     var ob = {
         fee: '300000000000000',   
         creator: test_userid,
-        side: 2,
-        order_type: 1,
         market_name: 4294967297,
         order_id: order_id,
         money_id: 2,
@@ -841,22 +861,18 @@ Request:
     tr.add_type_operation("order_cancel", ob);
 
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    OrderManager.transaction(trObj,function (err,data) {
-        if(err){
-            console.log("err:"+JSON.stringify(err));
-        }else{
-            console.log("success.");
-        }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {
+        'trObj': signedTransaction,
+    };
+    // next step is POST request to /transaction/cancelorder endpoint
 }
 ```
 
@@ -866,44 +882,76 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| trObj     | true  | string | Signed and serialized transaction   |       |  |
+| chainType     | true  | uint32 | the chain type id of the currency, the chain type name corresponding to the chainType field in the currencies interface    |       |1:ethereum, 2:bitcoin, 3:cmt, 4:naka  |
+| toExternalAddress     | true  | string | the user address    |       |  |
+| trObj     | true  | string | Transaction with serialized signature information   |       |  |
+| chainContractAddress     | true  | string | the address of the currency in the corresponding chain, corresponding to the chainContractAddress field in the currencies interface    |       |  |
+
+
+| Transaction Param   | required  | data type      | description    | default   | value range    |
+| ------  | ----- | ------ | ------  | ----- | -------  |
+| fee     | true  | uint128 | The amount of packing fee BTT required to create a transaction, expressed in an integer format on the chain  |  300000000000000     |  |
+| from     | true  | string | the username to withdraw    |       |  |
+| to_external_address     | true  | string | the pixiu address corresponding to the user, corresponding to the address field in the depositaddress interface|       |  |
+| asset_type     | true  | uint32 | currency code     |       |  |
+| amount     | true  | uint128 | the number of currency, expressed in an integer format on the chain     |       |  |
+| asset_fee     | false  | uint128 | the withdraw fee, valid only when withdraw BTC and USDT, corresponding to the fee field in the currencies interface  |       |  |
 
 **Example:**
 
 ```javascript
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
+var pixiu_middle_address = '0x4e52cb4aba1b507ed27ab046791eddee6d471b2d';
+var user_real_address = '0x34aF13D89eBCdbc0548FdeB15e5FFF5c2eD93036'
+var dapp_name = 'Sagittarius';
+var chainType = 1; // ETH
+
+
 function withdraw() {
     var tr = new bytetrade_js.TransactionBuilder();
-    var ob = {
-        fee: '300000000000000',
-        from: test_userid,
-        to_external_address: '0x4e52cb4aba1b507ed27ab046791eddee6d471b2d',
-        asset_type: 2,
-        amount: '20000000000000000'
+    if (chainType !== 2) {  // not btc chain
+        var ob = {
+            fee: '300000000000000',
+            from: test_userid,
+            to_external_address: pixiu_middle_address,
+            asset_type: 2,
+            amount: '20000000000000000'
+        };
+        tr.add_type_operation("withdraw", ob);
+        tr.propose({ fee: '300000000000000',
+            proposaler: test_userid,
+            expiration_time: Math.ceil(Date.now() / 1000),
+            proposed_ops: []
+        });
+    } else {
+        var ob = {
+            fee: '300000000000000',
+            from: test_userid,
+            to_external_address: pixiu_middle_address,
+            asset_type: 32,
+            amount: '20000000000000000',
+            asset_fee: '53004', // btc chain fee
+        };
+        tr.add_type_operation("withdraw2", ob);
     }
 
-    tr.add_type_operation("withdraw", ob);
-    tr.propose({ fee: '300000000000000',
-        proposaler: test_userid,
-        expiration_time: Math.ceil(Date.now() / 1000),
-        proposed_ops: []
-    });
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    PixiuManager.withdraw(1,'0x0000000000000000000000000000000000000000',trObj,'0x34aF13D89eBCdbc0548FdeB15e5FFF5c2eD93036',function (err,data) {
-        if(err){
-            console.log("err:"+JSON.stringify(err));
-        }else{
-            console.log(data);
-        }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {};
+    request['chainType'] = chainType;
+    request['toExternalAddress'] = user_real_address;
+    request['trObj'] = signedTransaction;
+    request['chainContractAddress'] = '0x0000000000000000000000000000000000000000';
+    // next step is POST request to /transaction/withdraw endpoint
 }
 ```
 
@@ -915,11 +963,24 @@ Request:
 
 | Param   | required  | data type     | description    | default   | value range   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| trObj     | true  | string | Signed and serialized transaction    |       |  |
+| trObj     | true  | string | Transaction with serialized signature information   |       |  |
+
+| Transaction Param   | required  | data type      | description    | default   | value range    |
+| ------  | ----- | ------ | ------  | ----- | -------  |
+| fee     | true  | uint128 | The amount of packing fee BTT required to create a transaction, expressed in an integer format on the chain |  300000000000000     |  |
+| from     | true  | string | the username who transfer currency   |       |  |
+| to     | true  | string | the username who accept currency |       |  |
+| asset_type     | true  | uint32 | currency code    |       |  |
+| amount     | true  | uint128 | the number of currency, expressed in an integer format on the chain  |       |  |
+
 
 **Example:**
 
 ```javascript
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
+
 function transfer(to,asset,amount,message) {
     var tr = new bytetrade_js.TransactionBuilder();
     var ob = {
@@ -927,29 +988,24 @@ function transfer(to,asset,amount,message) {
         from: test_userid,
         to: to,
         asset_type: asset,
-        amount: amount,
-        message: message
+        amount: amount
     }
 
-    tr.add_type_operation("transfer2", ob);
+    tr.add_type_operation("transfer", ob);
 
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    OrderManager.transaction(trObj,function (err,data) {
-        if(err){
-            console.log("err:"+JSON.stringify(err));
-        }else{
-            console.log("success.");
-        }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {
+        'trObj': signedTransaction,
+    };
+    // next step is POST request to /transaction/transfer endpoint
 }
 ```
 

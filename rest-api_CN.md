@@ -827,7 +827,7 @@ function create_order() {
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | creator     | true  | string | 用户名    |       |  |
 | market_name     | true  | string | 市场名字    |       |  |
-| order_id     | true  | uint128 | 交易的币数量，使用链上整数格式表示     |       |  |
+| order_id     | true  | uint128 | 订单id，对应/orders/open接口中的id    |       |  |
 | money_id     | true  | uint32 | 交易对的quoteid    |       | 1, 2, 3, ...  |
 | stock_id     | true  | uint32 | 交易对的baseid    |       | 1, 2, 3, ...   |
 

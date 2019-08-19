@@ -750,6 +750,7 @@ transfer list
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
 | createorder事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | creator     | true  | string | 用户名    |       |  |
 | side     | true  | uint8 | 订单方向    |       | 1:sell, 2:buy |
@@ -820,7 +821,9 @@ function create_order() {
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的取消订单的transaction    |       |  |
+
 | cancelorder事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | creator     | true  | string | 用户名    |       |  |
 | market_name     | true  | string | 市场名字    |       |  |
@@ -875,7 +878,9 @@ function cancel_order(order_id) {
 | toExternalAddress     | true  | string | 用户的提币地址    |       |  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 | chainContractAddress     | true  | string | currency在相应的链上的地址，对应currencies接口中的chainContractAddress字段    |       |  |
+
 | withdraw事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | from     | true  | string | 提币的用户名    |       |  |
 | to_external_address     | true  | string | 用户对应的pixiu地址，对应depositaddress接口中的address字段|       |  |
@@ -949,7 +954,9 @@ function withdraw() {
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
+
 | transfer事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | from     | true  | string | 转出币的用户名    |       |  |
 | to     | true  | string | 接收币的用户名|       |  |

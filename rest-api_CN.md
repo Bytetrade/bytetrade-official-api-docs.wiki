@@ -749,6 +749,21 @@ transfer list
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
+| createorder事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
+| creator     | true  | string | 用户名    |       |  |
+| side     | true  | uint8 | 订单方向    |       | 1:sell, 2:buy |
+| order_type     | true  | uint8 | 订单类型    |       | 1:limitOrder,2:marketOrder |
+| market_name     | true  | string | 市场名字    |       |  |
+| amount     | true  | uint128 | 交易的币数量，使用链上整数格式表示     |       |  |
+| price     | true  | uint128 | 交易的币价格，使用链上整数格式表示    |       |  |
+| now     | true  | string | 当前时间，格式为 %Y-%m-%dT%H:%M:%S    |       |  |
+| use_btt_as_fee     | true  | bool | 是否使用BTT作为交易手续费    |  false     |  |
+| freeze_btt_fee     | false  | uint128 | 使用BTT作为交易手续费时，需要冻结的数量    |       |  |
+| custom_no_btt_fee_rate     | false  | uint128 | 使用BTT作为交易手续时的交易费率    |       |  |
+| money_id     | true  | uint32 | 交易对的quoteid    |       | 1, 2, 3, ...  |
+| stock_id     | true  | uint32 | 交易对的baseid    |       | 1, 2, 3, ...   |
+
 #### 其它说明
 1. 订单被提交到链上后，会首先进行签名验证，验证无误后，返回提交成功的消息（注意，此时并不代表此订单被成功创建），如果签名验证失败，则返回验证失败的消息;
 2. 在真正上链前，会进行价格精度、数量精度、账户余额的等检查，如果检查通过，才能上链成功，此时才生成此订单对应的orderId;
@@ -758,22 +773,19 @@ transfer list
 **请求响应例子:**
 
 ```javascript
-var utils = require('../utils/utils');
-var OrderManager = require('../manager/OrderManager');
-var PixiuManager = require('../manager/PixiuManager');
 var bytetrade_js = require('../utils/bytetrade.min.js');
 var test_userid='harvey1340';
 var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
-
+var dapp_name = 'Sagittarius';
 
 function create_order() {
     var tr = new bytetrade_js.TransactionBuilder();
     var ob = {
-        fee: '300000000000000',   //0.0003 *1000000000000000000  fee
+        fee: '300000000000000',   // 0.0003 *1000000000000000000  fee
         creator: test_userid,     // creator userid
         side: 2,                  // 1:sell, 2:buy
         order_type: 1,            // 1:limitOrder,2:marketOrder
-        market_name: 4294967297,
+        market_name: "KCASH/ETH",
         amount: '4310000000000000', // amount, which is represented as an integer on the chain, amount*10^basePrecision;
         price: '83210000000000',    // price, which is represented as an integer on the chain, price*10^basePrecision;
         now: Math.ceil(Date.now() / 1000),
@@ -787,22 +799,18 @@ function create_order() {
 
     tr.add_type_operation("order_create", ob);
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    OrderManager.transaction(trObj,function (err,data) {
-       if(err){
-           console.log("err:"+JSON.stringify(err));
-       }else{
-           console.log("success.");
-       }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {
+        'trObj': signedTransaction,
+    };
+    // next step is POST request to /transaction/createorder endpoint
 }
 ```
 
@@ -812,17 +820,27 @@ function create_order() {
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的取消订单的transaction    |       |  |
+| cancelorder事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
+| creator     | true  | string | 用户名    |       |  |
+| market_name     | true  | string | 市场名字    |       |  |
+| order_id     | true  | uint128 | 交易的币数量，使用链上整数格式表示     |       |  |
+| money_id     | true  | uint32 | 交易对的quoteid    |       | 1, 2, 3, ...  |
+| stock_id     | true  | uint32 | 交易对的baseid    |       | 1, 2, 3, ...   |
 
 **请求响应例子:**
 
 ```javascript
-    function cancel_order(order_id) {
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
+var dapp_name = 'Sagittarius';
+
+function cancel_order(order_id) {
     var tr = new bytetrade_js.TransactionBuilder();
     var ob = {
         fee: '300000000000000',   
         creator: test_userid,
-        side: 2,
-        order_type: 1,
         market_name: 4294967297,
         order_id: order_id,
         money_id: 2,
@@ -832,22 +850,18 @@ function create_order() {
     tr.add_type_operation("order_cancel", ob);
 
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    OrderManager.transaction(trObj,function (err,data) {
-        if(err){
-            console.log("err:"+JSON.stringify(err));
-        }else{
-            console.log("success.");
-        }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {
+        'trObj': signedTransaction,
+    };
+    // next step is POST request to /transaction/cancelorder endpoint
 }
 ```
 
@@ -857,49 +871,77 @@ function create_order() {
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
+| chainType     | true  | uint32 | currency的链类型id，链类型名字对应currencies接口中的chainType字段    |       |1:ethereum, 2:bitcoin, 3:cmt, 4:naka  |
+| toExternalAddress     | true  | string | 用户的提币地址    |       |  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
+| chainContractAddress     | true  | string | currency在相应的链上的地址，对应currencies接口中的chainContractAddress字段    |       |  |
+| withdraw事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
+| from     | true  | string | 提币的用户名    |       |  |
+| to_external_address     | true  | string | 用户对应的pixiu地址，对应depositaddress接口中的address字段|       |  |
+| asset_type     | true  | uint32 | 提币的币id     |       |  |
+| amount     | true  | uint128 | 提的币数量，使用链上整数格式表示     |       |  |
+| asset_fee     | false  | uint128 | 仅在提取BTC和USDT时有效，对应currencies接口中的fee字段   |       |  |
+
+
 
 **请求响应例子:**
 
 ```javascript
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
+var pixiu_middle_address = '0x4e52cb4aba1b507ed27ab046791eddee6d471b2d';
+var user_real_address = '0x34aF13D89eBCdbc0548FdeB15e5FFF5c2eD93036'
+var dapp_name = 'Sagittarius';
+var chainType = 1; // ETH
+
+
 function withdraw() {
     var tr = new bytetrade_js.TransactionBuilder();
-    var ob = {
-        fee: '300000000000000',
-        from: test_userid,
-        to_external_address: '0x4e52cb4aba1b507ed27ab046791eddee6d471b2d',
-        asset_type: 2,
-        amount: '20000000000000000'
+    if (chainType != 2) {  // not btc chain
+        var ob = {
+            fee: '300000000000000',
+            from: test_userid,
+            to_external_address: pixiu_middle_address,
+            asset_type: 2,
+            amount: '20000000000000000'
+        };
+        tr.add_type_operation("withdraw", ob);
+        tr.propose({ fee: '300000000000000',
+            proposaler: test_userid,
+            expiration_time: Math.ceil(Date.now() / 1000),
+            proposed_ops: []
+        });
+    } else {
+        var ob = {
+            fee: '300000000000000',
+            from: test_userid,
+            to_external_address: pixiu_middle_address,
+            asset_type: 32,
+            amount: '20000000000000000',
+            asset_fee: '53004', // btc chain fee
+        };
+        tr.add_type_operation("withdraw2", ob);
     }
 
-    tr.add_type_operation("withdraw", ob);
-    tr.propose({ fee: '300000000000000',
-        proposaler: test_userid,
-        expiration_time: Math.ceil(Date.now() / 1000),
-        proposed_ops: []
-    });
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    PixiuManager.withdraw(1,'0x0000000000000000000000000000000000000000',trObj,'0x34aF13D89eBCdbc0548FdeB15e5FFF5c2eD93036',function (err,data) {
-        if(err){
-            console.log("err:"+JSON.stringify(err));
-        }else{
-            console.log(data);
-        }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {};
+    request['chainType'] = chainType;
+    request['toExternalAddress'] = user_real_address;
+    request['trObj'] = signedTransaction;
+    request['chainContractAddress'] = '0x0000000000000000000000000000000000000000';
+    // next step is POST request to /transaction/withdraw endpoint
 }
 ```
-
-
-
 
 #### POST /transaction/transfer 申请转账
 请求参数:
@@ -907,10 +949,21 @@ function withdraw() {
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
+| transfer事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
+| from     | true  | string | 转出币的用户名    |       |  |
+| to     | true  | string | 接收币的用户名|       |  |
+| asset_type     | true  | uint32 | 转出的币的id     |       |  |
+| amount     | true  | uint128 | 转出的币数量，使用链上整数格式表示     |       |  |
+
 
 **请求响应例子:**
 
 ```javascript
+var bytetrade_js = require('../utils/bytetrade.min.js');
+var test_userid='harvey1340';
+var test_privatekey='682503fc0582ff940c7fe97ef48b49d18421e5668af5811c0b3f74cf21f33f54';
+
 function transfer(to,asset,amount,message) {
     var tr = new bytetrade_js.TransactionBuilder();
     var ob = {
@@ -918,29 +971,24 @@ function transfer(to,asset,amount,message) {
         from: test_userid,
         to: to,
         asset_type: asset,
-        amount: amount,
-        message: message
+        amount: amount
     }
 
-    tr.add_type_operation("transfer2", ob);
+    tr.add_type_operation("transfer", ob);
 
     tr.timestamp = Math.ceil(Date.now() / 1000);
-    tr.dapp="harvey1322";
+    tr.dapp=dapp_name;
     tr.validate_type = 0;
     tr.add_signer(bytetrade_js.PrivateKey.fromHex(test_privatekey));
-    tr.finalize2();
+    tr.finalize();
     if (!tr.signed) { tr.sign(); }
     var trObj = tr.toObject();
     console.log("id " + tr.id());
-    console.log(JSON.stringify(trObj));
-    OrderManager.transaction(trObj,function (err,data) {
-        if(err){
-            console.log("err:"+JSON.stringify(err));
-        }else{
-            console.log("success.");
-        }
-
-    })
+    signedTransaction = JSON.stringify(trObj);
+    const request = {
+        'trObj': signedTransaction,
+    };
+    // next step is POST request to /transaction/transfer endpoint
 }
 ```
 

@@ -749,7 +749,7 @@ transfer list
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
-| createorder事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | creator     | true  | string | 用户名    |       |  |
@@ -822,7 +822,7 @@ function create_order() {
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的取消订单的transaction    |       |  |
 
-| cancelorder事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | creator     | true  | string | 用户名    |       |  |
@@ -879,7 +879,7 @@ function cancel_order(order_id) {
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 | chainContractAddress     | true  | string | currency在相应的链上的地址，对应currencies接口中的chainContractAddress字段    |       |  |
 
-| withdraw事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | from     | true  | string | 提币的用户名    |       |  |
@@ -955,7 +955,7 @@ function withdraw() {
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
 
-| transfer事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
+| 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | fee     | true  | uint128 | 创建transaction时需要的打包手续费BTT的数量，使用链上整数格式表示   |  300000000000000     |  |
 | from     | true  | string | 转出币的用户名    |       |  |

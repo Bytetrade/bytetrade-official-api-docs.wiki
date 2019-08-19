@@ -767,6 +767,7 @@ Request:
 | amount     | true  | uint128 | the number of the currency traded, expressed in an integer format on the chain     |       |  |
 | price     | true  | uint128 | the price of the currency of the transaction, expressed in an integer format on the chain    |       |  |
 | now     | true  | string | current time, format is %Y-%m-%dT%H:%M:%S    |       |  |
+| expiration     | true  | string | expiration time, format is %Y-%m-%dT%H:%M:%S    |       |  |
 | use_btt_as_fee     | true  | bool | whether to use BTT as a transaction fee    |  false     |  |
 | freeze_btt_fee     | false  | uint128 | the number of BTT that need to be frozen when using BTT as a transaction fee    |       |  |
 | custom_no_btt_fee_rate     | false  | uint128 | BTT transaction rate when using BTT as transaction fee    |       |  |

@@ -759,6 +759,7 @@ transfer list
 | amount     | true  | uint128 | 交易的币数量，使用链上整数格式表示     |       |  |
 | price     | true  | uint128 | 交易的币价格，使用链上整数格式表示    |       |  |
 | now     | true  | string | 当前时间，格式为 %Y-%m-%dT%H:%M:%S    |       |  |
+| expiration     | true  | string | 过期时间，格式为 %Y-%m-%dT%H:%M:%S    |       |  |
 | use_btt_as_fee     | true  | bool | 是否使用BTT作为交易手续费    |  false     |  |
 | freeze_btt_fee     | false  | uint128 | 使用BTT作为交易手续费时，需要冻结的数量    |       |  |
 | custom_no_btt_fee_rate     | false  | uint128 | 使用BTT作为交易手续时的交易费率    |       |  |

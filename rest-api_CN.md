@@ -747,7 +747,7 @@ transfer list
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
+| trObj     | true  | string | 带有序列化后的签名信息的创建订单的transaction    |       |  |
 
 | 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
@@ -876,7 +876,7 @@ function cancel_order(order_id) {
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | chainType     | true  | uint32 | currency的链类型id，链类型名字对应currencies接口中的chainType字段    |       |1:ethereum, 2:bitcoin, 3:cmt, 4:naka  |
 | toExternalAddress     | true  | string | 用户的提币地址    |       |  |
-| trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
+| trObj     | true  | string | 带有序列化后的签名信息的withdraw的transaction    |       |  |
 | chainContractAddress     | true  | string | currency在相应的链上的地址，对应currencies接口中的chainContractAddress字段    |       |  |
 
 | 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
@@ -904,7 +904,7 @@ var chainType = 1; // ETH
 
 function withdraw() {
     var tr = new bytetrade_js.TransactionBuilder();
-    if (chainType != 2) {  // not btc chain
+    if (chainType !== 2) {  // not btc chain
         var ob = {
             fee: '300000000000000',
             from: test_userid,
@@ -953,7 +953,7 @@ function withdraw() {
 
 | 参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| trObj     | true  | string | 签名及序列化后的创建订单的transaction    |       |  |
+| trObj     | true  | string | 带有序列化后的签名信息的transfer的transaction    |       |  |
 
 | 事务参数名称   | 是否必须  | 类型     | 描述    | 默认值   | 取值范围   |
 | ------  | ----- | ------ | ------  | ----- | -------  |

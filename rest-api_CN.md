@@ -28,7 +28,7 @@
 * 测试链 https://api-v2-test.bytetrade.com
 
 ####  其它说明
-* ByteTrade去中心化交易所已通过[CCXT](https://github.com/ccxt/ccxt)认证，可以使用CCXT的接口在ByteTrade进行查询和交易。在初始化CCXT的ByteTrade实例时，传入的apiKey参数为用户在ByteTrade的用户名，secret参数为用户的私钥。
+ByteTrade去中心化交易所已通过[CCXT](https://github.com/ccxt/ccxt)认证，可以使用CCXT的接口在ByteTrade进行查询和交易。在初始化CCXT的ByteTrade实例时，传入的apiKey参数为用户在ByteTrade的用户名，secret参数为用户的私钥。
 ####  GET /symbols 查询所有交易对及精度
 
  请求参数:

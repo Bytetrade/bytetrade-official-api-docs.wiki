@@ -27,6 +27,8 @@
 * 正式链 https://api-v2.bytetrade.com
 * 测试链 https://api-v2-test.bytetrade.com
 
+####  其它说明
+* ByteTrade去中心化交易所已通过[CCXT](https://github.com/ccxt/ccxt)认证，可以使用CCXT的接口在ByteTrade进行查询和交易。在初始化CCXT的ByteTrade实例时，传入的apiKey参数为用户在ByteTrade的用户名，secret参数为用户的私钥。
 ####  GET /symbols 查询所有交易对及精度
 
  请求参数:
@@ -47,7 +49,7 @@ symbol list
 [
     {
       "symbol": "68719476706",     // market symbol, unique，在其它接口中，如果需要使用symbol标明market，请使用这个symbol
-      "name": "ETH/BTC",     // market symbol name, non-unique
+      "name": "ETH/BTC",     // market symbol name, unique
       "base": "2",             // base coin currency
       "quote": "32",           // quote coin currency
       "baseName": "ETH",     // base coin code
@@ -101,7 +103,7 @@ currency list
 [
       {
         "code": "32",       // currency id, unique，在其它接口中，如果需要使用currency信息，请使用这个id
-        "name": "BTC",      // currency name, non-unique
+        "name": "BTC",      // currency name, unique
         "type": "crypto",
         "fullname": "Bitcoin",
         "active": true,
@@ -150,7 +152,7 @@ ticker list
 [
       {
         "symbol": "68719476706",                 // unique id, unique
-        "name": "ETH/BTC",                       // string symbol of the market, non-unique
+        "name": "ETH/BTC",                       // string symbol of the market, unique
         "base": "2",                             // base coin id
         "quote": "32",                           // quote coin id
         "timestamp": 1559124034283,              // int (64-bit Unix Timestamp in milliseconds since Epoch 1 Jan 1970)

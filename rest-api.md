@@ -27,6 +27,9 @@
 * mainchain https://api-v2.bytetrade.com
 * testchain https://api-v2-test.bytetrade.com
 
+#### Other instructions
+ByteTrade Decentralized Exchange has been [CCXT](https://github.com/ccxt/ccxt) Certified, so you can use the CCXT interface to query and trade on ByteTrade. When initializing the ByteTrade instance of CCXT, the incoming apiKey parameter is the user's username in ByteTrade, and the secret parameter is the user's private key.
+
 ####  GET /symbols Get all the trading symbols in bytetrade.com
 
  Request:
@@ -47,7 +50,7 @@ symbol list
 [
     {
       "symbol": "68719476706",     // market symbol, unique
-      "name": "ETH/BTC",     // market symbol name, non-unique
+      "name": "ETH/BTC",     // market symbol name, unique
       "base": "2",             // base coin currency
       "quote": "32",           // quote coin currency
       "baseName": "ETH",     // base coin code
@@ -103,7 +106,7 @@ Example:
 [
       {
         "code": "32",         // currency id, unique
-        "name": "BTC",      // currency name, non-unique
+        "name": "BTC",      // currency name, unique
         "type": "crypto",
         "fullname": "Bitcoin",
         "active": true,
@@ -152,7 +155,7 @@ Example:
 [
       {
         "symbol": "68719476706",                 // unique id, unique
-        "name": "ETH/BTC",                       // string symbol of the market, non-unique
+        "name": "ETH/BTC",                       // string symbol of the market, unique
         "base": "2",                             // base coin id
         "quote": "32",                           // quote coin id
         "timestamp": 1559124034283,              // int (64-bit Unix Timestamp in milliseconds since Epoch 1 Jan 1970)

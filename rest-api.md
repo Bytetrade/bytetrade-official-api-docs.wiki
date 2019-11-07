@@ -779,9 +779,8 @@ Request:
 
 #### Other instructions
 1. After the order is submitted to the chain, the signature verification will be performed first. After the verification is correct, the message of successful submission is returned (note that this does not represent that the order was successfully created). If the signature verification fails, the verification failure message is returned;
-2. Before the real writing to chain, the price accuracy, quantity accuracy, account balance, etc. will be checked. If the check is passed, the writing to chain can be successfully completed. At this time, the orderId corresponding to the order is generated;
-3. The specific conditions of this order can be queried through the relevant interfaces of orders.
-
+2. Before the order is successfully created, the price accuracy, quantity accuracy, and account balance will be checked. If the check is passed, the creation can be successful.
+3. When the order is submitted, the orderid of this order has been determined. The order can be queried through the relevant interface of orders. If the query does not contain this order, the order is not created successfully.
 
 **Example:**
 

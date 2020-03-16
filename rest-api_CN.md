@@ -24,8 +24,8 @@
 |转账	|[POST /transaction/transfer](#post-transactiontransfer-申请转账)	|POST|申请转账|Y|
 
 ####  访问地址
-* 正式链 https://api-v2.bytetrade.com
-* 测试链 https://api-v2-test.bytetrade.com
+* 正式链 https://api-v2.byte-trade.com
+* 测试链 https://api-v2-test.byte-trade.com
 
 ####  其它说明
 ByteTrade去中心化交易所已通过[CCXT](https://github.com/ccxt/ccxt)认证，可以使用CCXT的接口在ByteTrade进行查询和交易。在初始化CCXT的ByteTrade实例时，传入的apiKey参数为用户在ByteTrade的用户名，secret参数为用户的私钥。
@@ -39,8 +39,8 @@ ByteTrade去中心化交易所已通过[CCXT](https://github.com/ccxt/ccxt)认�
 symbol list
 ```
 
-* [bytetrade market structure](https://api-v2.bytetrade.com/symbols)
-* [testnet bytetrade market structure](https://api-v2-test.bytetrade.com/symbols)
+* [bytetrade market structure](https://api-v2.byte-trade.com/symbols)
+* [testnet bytetrade market structure](https://api-v2-test.byte-trade.com/symbols)
 
  请求响应例子:
  
@@ -94,8 +94,8 @@ symbol list
 currency list
 ```
 
-* [bytetrade currency structure](https://api-v2.bytetrade.com/currencies)
-* [testnet bytetrade currency structure](https://api-v2-test.bytetrade.com/currencies)
+* [bytetrade currency structure](https://api-v2.byte-trade.com/currencies)
+* [testnet bytetrade currency structure](https://api-v2-test.byte-trade.com/currencies)
 请求响应例子:
 
 
@@ -144,8 +144,8 @@ currency list
 ticker list
 ```
 
-* [bytetrade ticker structure](https://api-v2.bytetrade.com/tickers)
-* [testnet bytetrade ticker structure](https://api-v2-test.bytetrade.com/tickers)
+* [bytetrade ticker structure](https://api-v2.byte-trade.com/tickers)
+* [testnet bytetrade ticker structure](https://api-v2-test.byte-trade.com/tickers)
 
 请求响应例子:
 ```JavaScript
@@ -185,8 +185,8 @@ ticker list
 ```
 depth dict
 ```
-* [bytetrade orderbook structure](https://api-v2.bytetrade.com/depth?symbol=68719476706)
-* [testnet bytetrade orderbook structure](https://api-v2-test.bytetrade.com/depth?symbol=47244640236)
+* [bytetrade orderbook structure](https://api-v2.byte-trade.com/depth?symbol=68719476706)
+* [testnet bytetrade orderbook structure](https://api-v2-test.byte-trade.com/depth?symbol=47244640236)
 
 请求响应例子:
 ```JavaScript
@@ -244,8 +244,8 @@ depth dict
 ```
 kline list
 ```
-* [bytetrade kline structure](https://api-v2.bytetrade.com/klines?symbol=68719476706&timeframe=1h&limit=500)
-* [testnet bytetrade kline structure](https://api-v2-test.bytetrade.com/klines?symbol=47244640236&timeframe=1h&limit=500)
+* [bytetrade kline structure](https://api-v2.byte-trade.com/klines?symbol=68719476706&timeframe=1h&limit=500)
+* [testnet bytetrade kline structure](https://api-v2-test.byte-trade.com/klines?symbol=47244640236&timeframe=1h&limit=500)
 
 请求响应例子:
 
@@ -287,8 +287,8 @@ kline list
 trade list
 ```
 
-* [bytetrade trades structure](https://api-v2.bytetrade.com/trades?symbol=68719476706&limit=500)
-* [testnet bytetrade trades structure](https://api-v2-test.bytetrade.com/trades?symbol=47244640236&limit=500)
+* [bytetrade trades structure](https://api-v2.byte-trade.com/trades?symbol=68719476706&limit=500)
+* [testnet bytetrade trades structure](https://api-v2-test.byte-trade.com/trades?symbol=47244640236&limit=500)
 
 请求响应例子:
 ```JavaScript
@@ -323,8 +323,8 @@ trade list
 balance list
 ```
 
-* [bytetrade balance structure](https://api-v2.bytetrade.com/balance?userid=bytetrade_token_swaper)
-* [testnet bytetrade balance structure](https://api-v2-test.bytetrade.com/balance?userid=transfer_testnet)
+* [bytetrade balance structure](https://api-v2.byte-trade.com/balance?userid=bytetrade_token_swaper)
+* [testnet bytetrade balance structure](https://api-v2-test.byte-trade.com/balance?userid=transfer_testnet)
 
 请求响应例子:
 ```JavaScript
@@ -356,8 +356,8 @@ balance list
 order list
 ```
 
-* [bytetrade allorder structure](https://api-v2.bytetrade.com/orders/all?userid=bytetrade_token_swaper)
-* [testnet bytetrade allorder structure](https://api-v2-test.bytetrade.com/orders/all?userid=transfer_testnet)
+* [bytetrade allorder structure](https://api-v2.byte-trade.com/orders/all?userid=bytetrade_token_swaper)
+* [testnet bytetrade allorder structure](https://api-v2-test.byte-trade.com/orders/all?userid=transfer_testnet)
 请求响应例子:
 ```JavaScript
 [
@@ -406,8 +406,8 @@ order list
 open order list
 ```
 
-* [bytetrade openorder structure](https://api-v2.bytetrade.com/orders/open?userid=bytetrade_token_swaper)
-* [testnet bytetrade openorder structure](https://api-v2-test.bytetrade.com/orders/open?userid=transfer_testnet)
+* [bytetrade openorder structure](https://api-v2.byte-trade.com/orders/open?userid=bytetrade_token_swaper)
+* [testnet bytetrade openorder structure](https://api-v2-test.byte-trade.com/orders/open?userid=transfer_testnet)
 请求响应例子:
 ```JavaScript
 [
@@ -455,8 +455,8 @@ open order list
 closed order list
 ```
 
-* [bytetrade closedorder structure](https://api-v2.bytetrade.com/orders/closed?userid=bytetrade_token_swaper)
-* [testnet bytetrade closedorder structure](https://api-v2-test.bytetrade.com/orders/closed?userid=transfer_testnet)
+* [bytetrade closedorder structure](https://api-v2.byte-trade.com/orders/closed?userid=bytetrade_token_swaper)
+* [testnet bytetrade closedorder structure](https://api-v2-test.byte-trade.com/orders/closed?userid=transfer_testnet)
 
 请求响应例子:
 ```JavaScript
@@ -504,8 +504,8 @@ closed order list
 order info dict
 ```
 
-* [bytetrade orderinfo structure](https://api-v2.bytetrade.com/orders/2a42c54249f1fd27987848fbb5117b8b4b597235)
-* [testnet bytetrade orderinfo structure](https://api-v2-test.bytetrade.com/orders/2a6922304a976df6ac49fe2780a87d69ac674266)
+* [bytetrade orderinfo structure](https://api-v2.byte-trade.com/orders/2a42c54249f1fd27987848fbb5117b8b4b597235)
+* [testnet bytetrade orderinfo structure](https://api-v2-test.byte-trade.com/orders/2a6922304a976df6ac49fe2780a87d69ac674266)
 
 请求响应例子:
 ```JavaScript
@@ -555,8 +555,8 @@ order info dict
 ```
 matchresults info list
 ```
-* [bytetrade history trades detail structure](https://api-v2.bytetrade.com/orders/trades?userid=bytetrade_token_swaper)
-* [testnet bytetrade history trades detail structure](https://api-v2-test.bytetrade.com/orders/trades?userid=transfer_testnet)
+* [bytetrade history trades detail structure](https://api-v2.byte-trade.com/orders/trades?userid=bytetrade_token_swaper)
+* [testnet bytetrade history trades detail structure](https://api-v2-test.byte-trade.com/orders/trades?userid=transfer_testnet)
 请求响应例子:
 ```JavaScript
 [
@@ -598,8 +598,8 @@ matchresults info list
 ```
 deposit address
 ```
-* [bytetrade depositaddress structure](https://api-v2.bytetrade.com/depositaddress?userid=gogogo)
-* [testnet bytetrade depositaddress structure](https://api-v2-test.bytetrade.com/depositaddress?userid=transfer_testnet)
+* [bytetrade depositaddress structure](https://api-v2.byte-trade.com/depositaddress?userid=gogogo)
+* [testnet bytetrade depositaddress structure](https://api-v2-test.byte-trade.com/depositaddress?userid=transfer_testnet)
 请求响应例子:
 ```JavaScript
 [
@@ -630,8 +630,8 @@ deposit address
 ```
 withdrawal list
 ```
-* [bytetrade withdraw structure](https://api-v2.bytetrade.com/withdrawals?userid=gogogo)
-* [testnet bytetrade withdraw structure](https://api-v2-test.bytetrade.com/withdrawals?userid=harvey1340)
+* [bytetrade withdraw structure](https://api-v2.byte-trade.com/withdrawals?userid=gogogo)
+* [testnet bytetrade withdraw structure](https://api-v2-test.byte-trade.com/withdrawals?userid=harvey1340)
 请求响应例子:
 ```JavaScript
 [
@@ -674,8 +674,8 @@ withdrawal list
 ```
 deposit list
 ```
-* [bytetrade deposit structure](https://api-v2.bytetrade.com/deposits?userid=gogogo)
-* [testnet bytetrade deposit structure](https://api-v2-test.bytetrade.com/deposits?userid=harvey1340)
+* [bytetrade deposit structure](https://api-v2.byte-trade.com/deposits?userid=gogogo)
+* [testnet bytetrade deposit structure](https://api-v2-test.byte-trade.com/deposits?userid=harvey1340)
 请求响应例子:
 ```JavaScript
 [
@@ -715,8 +715,8 @@ deposit list
 | since      | false  | int | 获取用户transfer的开始时间(utc毫秒)，如果不设置这个值，则默认获取从当前时刻向前的limit个transfer    |  0      ||
 | limit      | false  | int | transfer数据个数    |  100      |[1,100]|
 
-* [bytetrade transfer structure](https://api-v2.bytetrade.com/transfers?userid=bytetrade_token_swaper)
-* [testnet bytetrade transfer structure](https://api-v2-test.bytetrade.com/transfers?userid=transfer_testnet)
+* [bytetrade transfer structure](https://api-v2.byte-trade.com/transfers?userid=bytetrade_token_swaper)
+* [testnet bytetrade transfer structure](https://api-v2-test.byte-trade.com/transfers?userid=transfer_testnet)
 响应数据:
 ```
 transfer list

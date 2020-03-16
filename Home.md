@@ -1016,5 +1016,3 @@ function transfer(to,asset,amount,message) {
 
 
 
-
-## [Rest-API_CN](https://github.com/Bytetrade/bytetrade-official-api-docs/wiki/rest-api_CN)
